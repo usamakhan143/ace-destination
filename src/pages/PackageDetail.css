@@ -1,0 +1,821 @@
+.package-detail {
+  min-height: 100vh;
+  background: var(--white);
+  width: 100%;
+}
+
+/* Container */
+.container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 4rem;
+}
+
+/* Main Content - Compact */
+.package-main-content {
+  padding: 4rem 0 3rem 0;
+  background: var(--white);
+}
+
+/* Package Info Section */
+.package-info-section {
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.package-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--black);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.meta-item i {
+  color: var(--gold);
+  font-size: 0.9rem;
+}
+
+.package-title-main {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--black);
+  margin-bottom: 0;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.package-category-badge {
+  display: inline-block;
+  padding: 0.4rem 1.2rem;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  color: var(--black);
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  border-radius: 50px;
+}
+
+.content-layout {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* Gallery Section - Compact */
+.gallery-section {
+  margin-bottom: 3rem;
+}
+
+.main-image {
+  width: 100%;
+  height: 400px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-thumbnails {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.75rem;
+}
+
+.thumbnail {
+  position: relative;
+  width: 100%;
+  height: 80px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.thumbnail:hover {
+  border-color: var(--gold);
+}
+
+.thumbnail.active {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(217, 185, 96, 0.3);
+}
+
+.thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Description Section - Compact */
+.description-section {
+  margin-bottom: 0;
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--black);
+  margin-bottom: 1rem;
+  letter-spacing: -0.3px;
+}
+
+.short-description {
+  font-size: 1.1rem;
+  color: var(--black);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+.long-description {
+  font-size: 0.95rem;
+  color: var(--black);
+  line-height: 1.8;
+}
+
+.long-description p {
+  margin-bottom: 1.25rem;
+}
+
+.long-description p:last-child {
+  margin-bottom: 0;
+}
+
+/* Booking Card - Compact */
+.booking-card {
+  position: sticky;
+  top: 2rem;
+  background: var(--white);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.price-section {
+  text-align: left;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  margin-bottom: 1.5rem;
+}
+
+.price-amount {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--black);
+  margin-bottom: 0.25rem;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.price-type {
+  font-size: 0.85rem;
+  color: var(--black);
+  font-weight: 500;
+}
+
+/* Contact Form - Compact */
+.contact-form-section h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--black);
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.2px;
+}
+
+.package-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--black);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.8rem;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: var(--black);
+  font-family: 'Manrope', sans-serif;
+  transition: border-color 0.2s ease;
+  background: var(--white);
+}
+
+.form-group input[type="number"] {
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  -moz-appearance: textfield;
+}
+
+.form-group input[type="number"]::-webkit-outer-spin-button,
+.form-group input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+/* Phone Input Styling */
+.phone-input-wrapper {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.phone-input-wrapper .PhoneInput {
+  display: flex !important;
+  align-items: center;
+  width: 100%;
+  border: 1px solid rgba(0, 0, 0, 0.2) !important;
+  border-radius: 6px !important;
+  background: var(--white) !important;
+  transition: border-color 0.2s ease;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  min-height: 45px;
+  box-shadow: none !important;
+}
+
+.phone-input-wrapper .PhoneInput:focus-within {
+  border-color: var(--gold) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.phone-input-wrapper .PhoneInput:not(:focus-within) {
+  border: 1px solid rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Ensure border is always visible - override any library defaults */
+.form-group .phone-input-wrapper .PhoneInput,
+.form-group .phone-input-wrapper .PhoneInput:not(:focus),
+.form-group .phone-input-wrapper .PhoneInput:not(:focus-within) {
+  border: 1px solid rgba(0, 0, 0, 0.2) !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-color: rgba(0, 0, 0, 0.2) !important;
+}
+
+.phone-input-wrapper .PhoneInputCountry {
+  margin: 0 0.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.phone-input-wrapper .PhoneInputCountryIcon {
+  width: 1.5rem;
+  height: 1.5rem;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+  border-radius: 2px;
+  object-fit: cover;
+}
+
+.phone-input-wrapper .PhoneInputCountrySelect {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  z-index: 1;
+  border: none;
+  border-radius: 6px 0 0 6px;
+  padding-left: 0.5rem;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.phone-input-wrapper .PhoneInputCountrySelectArrow {
+  display: none;
+}
+
+.phone-input-wrapper .PhoneInputInput {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.9rem;
+  color: var(--black);
+  font-family: 'Manrope', sans-serif;
+  background: transparent;
+  outline: none;
+  width: 100%;
+}
+
+.phone-input-wrapper .PhoneInputInput::placeholder {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+/* Date Picker Styling */
+.date-picker-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: var(--black);
+  font-family: 'Manrope', sans-serif;
+  transition: border-color 0.2s ease;
+  background: var(--white);
+  cursor: pointer;
+}
+
+.date-picker-input:focus {
+  border-color: var(--gold);
+  outline: none;
+}
+
+/* React DatePicker Calendar Styling */
+.react-datepicker-wrapper {
+  width: 100%;
+}
+
+.react-datepicker__input-container {
+  width: 100%;
+}
+
+.react-datepicker__input-container input {
+  width: 100%;
+}
+
+.react-datepicker-popper {
+  z-index: 9999;
+}
+
+.react-datepicker {
+  font-family: 'Manrope', sans-serif;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.react-datepicker__header {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  border-bottom: none;
+  padding-top: 1rem;
+  border-radius: 12px 12px 0 0;
+}
+
+.react-datepicker__current-month {
+  color: var(--black);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+}
+
+.react-datepicker__day-name {
+  color: var(--black);
+  font-weight: 600;
+  font-size: 0.85rem;
+  width: 2.5rem;
+  line-height: 2.5rem;
+  margin: 0.2rem;
+}
+
+.react-datepicker__day {
+  width: 2.5rem;
+  line-height: 2.5rem;
+  margin: 0.2rem;
+  border-radius: 6px;
+  color: var(--black);
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.react-datepicker__day:hover {
+  background: rgba(217, 185, 96, 0.2);
+  border-radius: 6px;
+}
+
+.react-datepicker__day--selected,
+.react-datepicker__day--keyboard-selected {
+  background: var(--gold);
+  color: var(--black);
+  font-weight: 700;
+  border-radius: 6px;
+}
+
+.react-datepicker__day--selected:hover,
+.react-datepicker__day--keyboard-selected:hover {
+  background: var(--gold-dark);
+}
+
+.react-datepicker__day--disabled {
+  color: rgba(0, 0, 0, 0.2);
+  cursor: not-allowed;
+}
+
+.react-datepicker__day--disabled:hover {
+  background: transparent;
+}
+
+.react-datepicker__navigation {
+  top: 1rem;
+}
+
+.react-datepicker__navigation-icon::before {
+  border-color: var(--black);
+  border-width: 2px 2px 0 0;
+}
+
+.react-datepicker__triangle {
+  display: none;
+}
+
+.react-datepicker__month {
+  margin: 0.75rem;
+}
+
+.react-datepicker__week {
+  display: flex;
+  justify-content: space-between;
+}
+
+.form-message {
+  padding: 0.875rem 1rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.form-message.success {
+  background: rgba(76, 175, 80, 0.1);
+  color: #4caf50;
+  border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+.form-message.error {
+  background: rgba(244, 67, 54, 0.1);
+  color: #f44336;
+  border: 1px solid rgba(244, 67, 54, 0.3);
+}
+
+.submit-btn {
+  padding: 0.875rem 1.75rem;
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+  font-family: 'Manrope', sans-serif;
+  margin-top: 0.5rem;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.submit-btn i {
+  font-size: 0.8rem;
+}
+
+/* Not Found */
+.not-found {
+  text-align: center;
+  padding: 4rem 2rem;
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.not-found h2 {
+  font-size: 2rem;
+  color: var(--black);
+  margin-bottom: 1rem;
+}
+
+.not-found p {
+  font-size: 1.1rem;
+  color: var(--gray);
+  margin-bottom: 2rem;
+}
+
+.not-found .btn {
+  padding: 1rem 2rem;
+  background: var(--gold);
+  color: var(--black);
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.not-found .btn:hover {
+  background: var(--gold-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(217, 185, 96, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .container {
+    padding: 0 2rem;
+  }
+
+  .content-layout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .booking-card {
+    position: static;
+  }
+
+
+  .main-image {
+    height: 350px;
+  }
+
+  .gallery-thumbnails {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.5rem;
+  }
+
+  .package-info-section {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .package-meta-row {
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .meta-item {
+    font-size: 0.85rem;
+  }
+
+  .package-title-main {
+    font-size: 1.75rem;
+    margin-bottom: 0;
+  }
+
+  .package-category-badge {
+    padding: 0.35rem 1rem;
+    font-size: 0.7rem;
+  }
+
+  .package-main-content {
+    padding: 2.5rem 0;
+  }
+
+  .main-image {
+    height: 280px;
+    border-radius: 10px;
+  }
+
+  .gallery-thumbnails {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
+  .thumbnail {
+    height: 70px;
+  }
+
+  .description-section {
+    margin-bottom: 0;
+  }
+
+  .section-title {
+    font-size: 1.75rem;
+  }
+
+  .short-description {
+    font-size: 1rem;
+  }
+
+  .long-description {
+    font-size: 0.9rem;
+  }
+
+  .booking-card {
+    padding: 1.75rem;
+  }
+
+  .price-amount {
+    font-size: 1.75rem;
+  }
+
+  .price-type {
+    font-size: 0.8rem;
+  }
+
+  .contact-form-section h3 {
+    font-size: 1.2rem;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    padding: 0.7rem 0.875rem;
+    font-size: 0.9rem;
+  }
+
+  .phone-input-wrapper .PhoneInputInput {
+    padding: 0.7rem 0.875rem;
+    font-size: 0.9rem;
+  }
+
+  .date-picker-input {
+    padding: 0.7rem 0.875rem;
+    font-size: 0.9rem;
+  }
+
+  .submit-btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .package-info-section {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .package-title-main {
+    font-size: 1.5rem;
+  }
+
+  .package-category-badge {
+    padding: 0.3rem 0.9rem;
+    font-size: 0.65rem;
+  }
+
+  .meta-item {
+    font-size: 0.8rem;
+  }
+
+  .main-image {
+    height: 220px;
+  }
+
+  .gallery-thumbnails {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.4rem;
+  }
+
+  .thumbnail {
+    height: 60px;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .short-description {
+    font-size: 0.95rem;
+  }
+
+  .long-description {
+    font-size: 0.85rem;
+  }
+
+  .booking-card {
+    padding: 1.5rem;
+  }
+
+  .price-amount {
+    font-size: 1.5rem;
+  }
+
+  .price-type {
+    font-size: 0.75rem;
+  }
+
+  .contact-form-section h3 {
+    font-size: 1.1rem;
+  }
+
+  .form-group label {
+    font-size: 0.75rem;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    padding: 0.65rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  .phone-input-wrapper .PhoneInputInput {
+    padding: 0.65rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  .phone-input-wrapper .PhoneInputCountryIcon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .date-picker-input {
+    padding: 0.65rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  .react-datepicker {
+    font-size: 0.85rem;
+  }
+
+  .react-datepicker__day {
+    width: 2rem;
+    line-height: 2rem;
+    margin: 0.15rem;
+    font-size: 0.85rem;
+  }
+
+  .react-datepicker__day-name {
+    width: 2rem;
+    line-height: 2rem;
+    margin: 0.15rem;
+    font-size: 0.8rem;
+  }
+
+  .submit-btn {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.7rem;
+  }
+
+  .submit-btn i {
+    font-size: 0.65rem;
+  }
+
+  .not-found .btn {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.75rem;
+  }
+}
