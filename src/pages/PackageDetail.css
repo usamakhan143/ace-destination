@@ -180,6 +180,15 @@
   margin-bottom: 1.5rem;
 }
 
+.price-from {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+}
+
 .price-amount {
   font-size: 2rem;
   font-weight: 800;

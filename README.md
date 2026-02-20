@@ -71,7 +71,7 @@ define('SMTP_USERNAME', 'your-email@gmail.com');
 define('SMTP_PASSWORD', 'your-app-password');
 define('SMTP_FROM_EMAIL', 'your-email@gmail.com');
 define('SMTP_FROM_NAME', 'ACE Destinations');
-define('SMTP_TO_EMAIL', 'info@acedestinations.com');
+define('SMTP_TO_EMAIL', 'info@ace-destinations.com');
 ```
 
 **Note**: For Gmail, you'll need to:
@@ -185,6 +185,6 @@ This project is proprietary software for ACE Destinations.
 
 ## Support
 
-For issues or questions, contact: info@acedestinations.com
+For issues or questions, contact: info@ace-destinations.com
 
 # ace-destination

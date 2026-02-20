@@ -1,189 +1,199 @@
 import { useParams, Link } from 'react-router-dom'
+import { useLanguage } from '../context/LanguageContext'
+import { destinationsTranslations, getEuropeDestinationData, getAsiaDestinationData, getMiddleEastDestinationData, getAfricaDestinationData, getUSADestinationData, getIslandGetawaysDestinationData } from '../translations/destinations'
 import './Destinations.css'
 
 const Destinations = () => {
   const { region } = useParams()
+  const { currentLanguage } = useLanguage()
+  const translations = destinationsTranslations[currentLanguage] || destinationsTranslations.en
+
+  // Get Europe destination data with translations
+  const europeData = getEuropeDestinationData(currentLanguage)
+  
+  // Original country images (preserved)
+  const europeCountryImages = [
+    'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80', // France
+    'https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?w=800&q=80', // Italy
+    '/destinations-page/europe/spain.webp', // Spain
+    'https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=800&q=80', // Greece
+    'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800&q=80', // United Kingdom
+    'https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=800&q=80', // Germany
+    'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80', // Switzerland
+    '/destinations-page/europe/netherlands.avif' // Netherlands
+  ]
+  
+  // Merge translated countries with original images
+  const europeCountriesWithImages = europeData.countries.map((country, index) => ({
+    ...country,
+    image: europeCountryImages[index] || 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80'
+  }))
+
+  // Get Asia destination data with translations
+  const asiaData = getAsiaDestinationData(currentLanguage)
+  
+  // Original Asia country images (preserved)
+  const asiaCountryImages = [
+    'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800&q=80', // Japan
+    'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=800&q=80', // Thailand
+    'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80', // Bali
+    'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=800&q=80', // Singapore
+    'https://images.unsplash.com/photo-1528181304800-259b08848526?w=800&q=80', // Vietnam
+    '/destinations-page/asia/south-korea.jpeg', // South Korea
+    'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800&q=80', // India
+    'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=800&q=80' // Malaysia
+  ]
+  
+  // Merge translated Asia countries with original images
+  const asiaCountriesWithImages = asiaData.countries.map((country, index) => ({
+    ...country,
+    image: asiaCountryImages[index] || 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80'
+  }))
+
+  // Get Middle East destination data with translations
+  const middleEastData = getMiddleEastDestinationData(currentLanguage)
+  
+  // Original Middle East country images (preserved)
+  const middleEastCountryImages = [
+    '/destinations-page/middle-east/Dubai.jpg', // Dubai
+    '/destinations-page/middle-east/Abu-Dhabi.jpg', // Abu Dhabi
+    '/destinations-page/middle-east/Qatar.jpg', // Qatar
+    '/destinations-page/middle-east/Jordan.jpg', // Jordan
+    '/destinations-page/middle-east/Egypt.jpg', // Egypt
+    '/destinations-page/middle-east/Turkey.jpg', // Turkey
+    '/destinations-page/middle-east/Oman.jpg', // Oman
+    '/destinations-page/middle-east/Qatar.jpg' // Bahrain
+  ]
+  
+  // Merge translated Middle East countries with original images
+  const middleEastCountriesWithImages = middleEastData.countries.map((country, index) => ({
+    ...country,
+    image: middleEastCountryImages[index] || 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80'
+  }))
+
+  // Get Africa destination data with translations
+  const africaData = getAfricaDestinationData(currentLanguage)
+  
+  // Original Africa country images (preserved)
+  const africaCountryImages = [
+    '/destinations-page/africa/Kenya.jpg', // Kenya
+    '/destinations-page/africa/Tanzania.jpg', // Tanzania
+    '/destinations-page/africa/South-Africa.jpg', // South Africa
+    '/destinations-page/africa/Morocco.jpg', // Morocco
+    '/destinations-page/africa/Egypt.jpg', // Egypt
+    '/destinations-page/africa/Botswana.jpg', // Botswana
+    '/destinations-page/africa/Namibia.jpg', // Namibia
+    '/destinations-page/africa/Rwanda.jpg' // Rwanda
+  ]
+  
+  // Merge translated Africa countries with original images
+  const africaCountriesWithImages = africaData.countries.map((country, index) => ({
+    ...country,
+    image: africaCountryImages[index] || 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80'
+  }))
+
+  // Get USA destination data with translations
+  const usaData = getUSADestinationData(currentLanguage)
+  
+  // Original USA country images (preserved)
+  const usaCountryImages = [
+    '/destinations-page/usa/New-York.jpg', // New York
+    '/destinations-page/usa/California.jpg', // California
+    '/destinations-page/usa/Florida.jpg', // Florida
+    '/destinations-page/usa/Hawaii.jpg', // Hawaii
+    '/destinations-page/usa/Las-Vegas.jpg', // Las Vegas
+    '/destinations-page/usa/Grand-Canyon.jpg', // Grand Canyon
+    '/destinations-page/usa/Alaska.jpg', // Alaska
+    '/destinations-page/usa/Washington-DC.jpg' // Washington DC
+  ]
+  
+  // Merge translated USA countries with original images
+  const usaCountriesWithImages = usaData.countries.map((country, index) => ({
+    ...country,
+    image: usaCountryImages[index] || 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80'
+  }))
+
+  // Get Island Getaways destination data with translations
+  const islandGetawaysData = getIslandGetawaysDestinationData(currentLanguage)
+  
+  // Original Island Getaways country images (preserved)
+  const islandGetawaysCountryImages = [
+    '/destinations-page/island-getaways/Maldives.jpg', // Maldives
+    '/destinations-page/island-getaways/Mauritius.jpg', // Mauritius
+    '/destinations-page/island-getaways/Seychelles.jpg', // Seychelles
+    '/destinations-page/island-getaways/Caribbean Islands.jpg', // Caribbean Islands
+    '/destinations-page/island-getaways/Bali.jpg', // Bali
+    '/destinations-page/island-getaways/Fiji.jpg', // Fiji
+    '/destinations-page/island-getaways/Bora-Bora.jpg', // Bora Bora
+    '/destinations-page/island-getaways/Santorini.jpg' // Santorini
+  ]
+  
+  // Merge translated Island Getaways countries with original images
+  const islandGetawaysCountriesWithImages = islandGetawaysData.countries.map((country, index) => ({
+    ...country,
+    image: islandGetawaysCountryImages[index] || 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80'
+  }))
 
   const destinationsData = {
     europe: {
-      name: 'Europe',
-      description: 'Discover the rich history, stunning architecture, and diverse cultures of Europe.',
-      heroImage: 'https://images.unsplash.com/photo-1531572753322-ad063cecc140?w=1600&q=80',
-      overview: 'Europe offers an unparalleled travel experience with its blend of ancient history, world-class art, and modern sophistication. From the romantic streets of Paris to the historic ruins of Rome, Europe captivates travelers with its diverse landscapes, rich cultural heritage, and culinary excellence.',
-      highlights: [
-        { icon: 'fas fa-landmark', title: 'Historic Landmarks', description: 'Explore iconic monuments, castles, and UNESCO World Heritage sites' },
-        { icon: 'fas fa-utensils', title: 'Culinary Excellence', description: 'Savor world-renowned cuisine from Michelin-starred restaurants to local markets' },
-        { icon: 'fas fa-palette', title: 'Art & Culture', description: 'Visit world-famous museums, galleries, and cultural festivals' },
-        { icon: 'fas fa-mountain', title: 'Scenic Landscapes', description: 'From Alpine peaks to Mediterranean coastlines, discover breathtaking natural beauty' }
-      ],
-      countries: [
-        { name: 'France', image: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80', description: 'The City of Light and romantic countryside' },
-        { name: 'Italy', image: 'https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?w=800&q=80', description: 'Ancient history meets modern luxury' },
-        { name: 'Spain', image: 'https://images.unsplash.com/photo-1539037116277-4b2080081612?w=800&q=80', description: 'Vibrant culture and stunning coastlines' },
-        { name: 'Greece', image: 'https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=800&q=80', description: 'Ancient ruins and idyllic islands' },
-        { name: 'United Kingdom', image: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800&q=80', description: 'Royal heritage and modern sophistication' },
-        { name: 'Germany', image: 'https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=800&q=80', description: 'Medieval castles and vibrant cities' },
-        { name: 'Switzerland', image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80', description: 'Alpine beauty and pristine lakes' },
-        { name: 'Netherlands', image: 'https://images.unsplash.com/photo-1539650116574-75c0c6d73a6e?w=800&q=80', description: 'Charming canals and tulip fields' }
-      ],
-      bestTime: 'April to October',
-      travelTips: [
-        'Purchase a Eurail pass for convenient train travel across multiple countries',
-        'Learn basic phrases in local languages - it enhances your experience',
-        'Book accommodations in advance, especially during peak summer months',
-        'Carry cash as some smaller establishments don\'t accept cards',
-        'Respect local customs and dress codes when visiting religious sites'
-      ]
+      name: europeData.name,
+      description: europeData.description,
+      heroImage: '/popular-destinations/europe.jpg',
+      overview: europeData.overview,
+      highlights: europeData.highlights,
+      countries: europeCountriesWithImages,
+      bestTime: europeData.bestTime,
+      travelTips: europeData.travelTips
     },
     asia: {
-      name: 'Asia',
-      description: 'Experience the vibrant cultures, ancient traditions, and modern marvels of Asia.',
-      heroImage: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1600&q=80',
-      overview: 'Asia is a continent of contrasts, where ancient temples stand alongside futuristic skyscrapers, and traditional markets coexist with luxury shopping malls. From the bustling streets of Tokyo to the serene beaches of Thailand, Asia offers an incredible diversity of experiences that will captivate every traveler.',
-      highlights: [
-        { icon: 'fas fa-torii-gate', title: 'Ancient Temples', description: 'Discover thousands of years of spiritual heritage and architectural marvels' },
-        { icon: 'fas fa-drumstick-bite', title: 'Exotic Cuisine', description: 'Experience diverse flavors from street food to fine dining' },
-        { icon: 'fas fa-yin-yang', title: 'Rich Traditions', description: 'Immerse yourself in age-old customs and cultural practices' },
-        { icon: 'fas fa-city', title: 'Modern Metropolises', description: 'Explore cutting-edge cities with world-class infrastructure' }
-      ],
-      countries: [
-        { name: 'Japan', image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800&q=80', description: 'Cherry blossoms, ancient temples, and cutting-edge technology' },
-        { name: 'Thailand', image: 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=800&q=80', description: 'Golden temples, tropical beaches, and vibrant street life' },
-        { name: 'Bali', image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80', description: 'Tropical paradise with rich culture and stunning rice terraces' },
-        { name: 'Singapore', image: 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=800&q=80', description: 'Modern city-state with diverse culture and world-class attractions' },
-        { name: 'Vietnam', image: 'https://images.unsplash.com/photo-1528181304800-259b08848526?w=800&q=80', description: 'Stunning landscapes, rich history, and delicious cuisine' },
-        { name: 'South Korea', image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&q=80', description: 'K-pop culture, ancient palaces, and modern innovation' },
-        { name: 'India', image: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800&q=80', description: 'Incredible diversity, ancient history, and vibrant festivals' },
-        { name: 'Malaysia', image: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=800&q=80', description: 'Tropical rainforests, modern cities, and diverse culture' }
-      ],
-      bestTime: 'November to March',
-      travelTips: [
-        'Research visa requirements well in advance for each country',
-        'Pack light, breathable clothing suitable for tropical climates',
-        'Try local street food but be cautious with hygiene',
-        'Respect religious sites and dress modestly when required',
-        'Learn basic greetings - locals appreciate the effort'
-      ]
+      name: asiaData.name,
+      description: asiaData.description,
+      heroImage: '/popular-destinations/asia.jpg',
+      overview: asiaData.overview,
+      highlights: asiaData.highlights,
+      countries: asiaCountriesWithImages,
+      bestTime: asiaData.bestTime,
+      travelTips: asiaData.travelTips
     },
     'middle-east': {
-      name: 'Middle East',
-      description: 'Explore the blend of ancient history and modern luxury in the Middle East.',
-      heroImage: 'https://images.unsplash.com/photo-1519904981063-b0cf448d479e?w=1600&q=80',
-      overview: 'The Middle East is a region where ancient civilizations meet ultra-modern luxury. From the futuristic skyline of Dubai to the historic wonders of Egypt, this region offers a unique blend of tradition and innovation, desert adventures and opulent resorts.',
-      highlights: [
-        { icon: 'fas fa-mosque', title: 'Historic Sites', description: 'Explore ancient civilizations and architectural wonders' },
-        { icon: 'fas fa-gem', title: 'Luxury Experiences', description: 'World-class hotels, shopping, and entertainment' },
-        { icon: 'fas fa-camel', title: 'Desert Adventures', description: 'Camel rides, dune bashing, and Bedouin experiences' },
-        { icon: 'fas fa-sun', title: 'Year-Round Sunshine', description: 'Perfect weather for outdoor activities and beach relaxation' }
-      ],
-      countries: [
-        { name: 'Dubai', image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80', description: 'Ultra-modern city with world-record attractions' },
-        { name: 'Abu Dhabi', image: 'https://images.unsplash.com/photo-1581067814473-932399b2c0e6?w=800&q=80', description: 'Cultural capital with stunning architecture' },
-        { name: 'Qatar', image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&q=80', description: 'Modern luxury meets traditional heritage' },
-        { name: 'Jordan', image: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&q=80', description: 'Ancient Petra and stunning desert landscapes' },
-        { name: 'Egypt', image: 'https://images.unsplash.com/photo-1539650116574-75c0c6d73a6e?w=800&q=80', description: 'Pyramids, pharaohs, and timeless wonders' },
-        { name: 'Turkey', image: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=800&q=80', description: 'Where Europe meets Asia with rich history' },
-        { name: 'Oman', image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80', description: 'Authentic Arabian culture and natural beauty' },
-        { name: 'Bahrain', image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80', description: 'Island nation with modern attractions' }
-      ],
-      bestTime: 'October to April',
-      travelTips: [
-        'Dress modestly, especially when visiting religious sites',
-        'Respect local customs and traditions',
-        'Stay hydrated - the desert climate can be challenging',
-        'Book desert safaris and tours in advance',
-        'Try traditional Arabic cuisine and hospitality'
-      ]
+      name: middleEastData.name,
+      description: middleEastData.description,
+      heroImage: '/popular-destinations/middle-east-hero.jpg',
+      overview: middleEastData.overview,
+      highlights: middleEastData.highlights,
+      countries: middleEastCountriesWithImages,
+      bestTime: middleEastData.bestTime,
+      travelTips: middleEastData.travelTips
     },
     africa: {
-      name: 'Africa',
-      description: 'Embark on unforgettable safaris and discover the natural beauty of Africa.',
-      heroImage: 'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=1600&q=80',
-      overview: 'Africa is a continent of extraordinary diversity, from the vast savannas of the Serengeti to the vibrant cultures of South Africa. Experience the thrill of wildlife safaris, discover ancient civilizations, and immerse yourself in the rich traditions of this magnificent continent.',
-      highlights: [
-        { icon: 'fas fa-paw', title: 'Wildlife Safaris', description: 'Witness the Big Five and incredible wildlife in their natural habitat' },
-        { icon: 'fas fa-mountain', title: 'Natural Wonders', description: 'From Victoria Falls to Mount Kilimanjaro, discover breathtaking landscapes' },
-        { icon: 'fas fa-drum', title: 'Rich Culture', description: 'Experience diverse cultures, music, and traditions' },
-        { icon: 'fas fa-sun', title: 'Adventure Activities', description: 'Hot air ballooning, hiking, and water sports' }
-      ],
-      countries: [
-        { name: 'Kenya', image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80', description: 'Iconic safaris and the Great Migration' },
-        { name: 'Tanzania', image: 'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=800&q=80', description: 'Serengeti, Zanzibar, and Mount Kilimanjaro' },
-        { name: 'South Africa', image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80', description: 'Cape Town, wine regions, and wildlife reserves' },
-        { name: 'Morocco', image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80', description: 'Vibrant souks, Atlas Mountains, and Sahara Desert' },
-        { name: 'Egypt', image: 'https://images.unsplash.com/photo-1539650116574-75c0c6d73a6e?w=800&q=80', description: 'Ancient pyramids and Nile River cruises' },
-        { name: 'Botswana', image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80', description: 'Okavango Delta and luxury safari experiences' },
-        { name: 'Namibia', image: 'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=800&q=80', description: 'Desert landscapes and unique wildlife' },
-        { name: 'Rwanda', image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80', description: 'Mountain gorillas and lush rainforests' }
-      ],
-      bestTime: 'June to October',
-      travelTips: [
-        'Pack neutral-colored clothing for safaris',
-        'Get necessary vaccinations and malaria prophylaxis',
-        'Book safari lodges well in advance',
-        'Respect wildlife and follow guide instructions',
-        'Bring binoculars and a good camera for wildlife viewing'
-      ]
+      name: africaData.name,
+      description: africaData.description,
+      heroImage: '/destinations-page/africa/Africa-(banner).jpg',
+      overview: africaData.overview,
+      highlights: africaData.highlights,
+      countries: africaCountriesWithImages,
+      bestTime: africaData.bestTime,
+      travelTips: africaData.travelTips
     },
     usa: {
-      name: 'USA',
-      description: 'Explore the diverse landscapes and iconic cities of the United States.',
-      heroImage: 'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=1600&q=80',
-      overview: 'The United States offers an incredible variety of experiences, from the bright lights of New York City to the natural wonders of the Grand Canyon. Discover world-class cities, stunning national parks, beautiful coastlines, and diverse cultures across this vast and fascinating country.',
-      highlights: [
-        { icon: 'fas fa-city', title: 'Iconic Cities', description: 'Explore world-famous metropolises with unique character' },
-        { icon: 'fas fa-tree', title: 'National Parks', description: 'Discover breathtaking natural wonders and protected wilderness' },
-        { icon: 'fas fa-utensils', title: 'Diverse Cuisine', description: 'Experience food from every corner of the world' },
-        { icon: 'fas fa-theater-masks', title: 'Entertainment', description: 'Broadway shows, music festivals, and world-class museums' }
-      ],
-      countries: [
-        { name: 'New York', image: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=800&q=80', description: 'The city that never sleeps with endless attractions' },
-        { name: 'California', image: 'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=800&q=80', description: 'Golden beaches, wine country, and Hollywood glamour' },
-        { name: 'Florida', image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80', description: 'Theme parks, beaches, and year-round sunshine' },
-        { name: 'Hawaii', image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80', description: 'Tropical paradise with volcanoes and pristine beaches' },
-        { name: 'Las Vegas', image: 'https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?w=800&q=80', description: 'Entertainment capital with world-class shows and casinos' },
-        { name: 'Grand Canyon', image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80', description: 'One of the world\'s most spectacular natural wonders' },
-        { name: 'Alaska', image: 'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=800&q=80', description: 'Wilderness, glaciers, and incredible wildlife' },
-        { name: 'Washington DC', image: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800&q=80', description: 'Historic monuments and world-class museums' }
-      ],
-      bestTime: 'April to October',
-      travelTips: [
-        'Rent a car for exploring national parks and rural areas',
-        'Book accommodations early, especially in popular destinations',
-        'Tipping is expected in restaurants and for services',
-        'Check weather conditions for your specific destinations',
-        'Consider purchasing a National Parks pass for multiple visits'
-      ]
+      name: usaData.name,
+      description: usaData.description,
+      heroImage: '/popular-destinations/usa-hero.jpg',
+      overview: usaData.overview,
+      highlights: usaData.highlights,
+      countries: usaCountriesWithImages,
+      bestTime: usaData.bestTime,
+      travelTips: usaData.travelTips
     },
     'island-getaways': {
-      name: 'Island Getaways',
-      description: 'Escape to paradise with our selection of stunning island destinations.',
-      heroImage: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80',
-      overview: 'Discover the world\'s most beautiful island destinations, where crystal-clear waters meet pristine beaches, and luxury resorts offer the ultimate escape. From the overwater bungalows of the Maldives to the volcanic beauty of Santorini, these islands promise unforgettable experiences.',
-      highlights: [
-        { icon: 'fas fa-water', title: 'Pristine Beaches', description: 'Powder-soft sand and turquoise waters perfect for relaxation' },
-        { icon: 'fas fa-fish', title: 'Marine Life', description: 'World-class snorkeling and diving in vibrant coral reefs' },
-        { icon: 'fas fa-umbrella-beach', title: 'Luxury Resorts', description: 'Overwater villas and exclusive beachfront properties' },
-        { icon: 'fas fa-sun', title: 'Tropical Paradise', description: 'Year-round sunshine and perfect weather for island escapes' }
-      ],
-      countries: [
-        { name: 'Maldives', image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80', description: 'Overwater bungalows and world-class diving' },
-        { name: 'Mauritius', image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80', description: 'Tropical paradise with diverse culture' },
-        { name: 'Seychelles', image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80', description: 'Pristine beaches and unique wildlife' },
-        { name: 'Caribbean Islands', image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80', description: 'Vibrant culture and stunning coastlines' },
-        { name: 'Bali', image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80', description: 'Tropical beauty with rich cultural heritage' },
-        { name: 'Fiji', image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80', description: 'Friendly locals and pristine natural beauty' },
-        { name: 'Bora Bora', image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80', description: 'Ultimate luxury in French Polynesia' },
-        { name: 'Santorini', image: 'https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=800&q=80', description: 'Stunning sunsets and white-washed architecture' }
-      ],
-      bestTime: 'Year-round (varies by destination)',
-      travelTips: [
-        'Book overwater villas and popular resorts months in advance',
-        'Pack reef-safe sunscreen to protect marine life',
-        'Consider all-inclusive packages for better value',
-        'Research local customs and respect island cultures',
-        'Bring waterproof camera for underwater photography'
-      ]
+      name: islandGetawaysData.name,
+      description: islandGetawaysData.description,
+      heroImage: '/destinations-page/island-getaways/Island-Getaways-(banner).jpg',
+      overview: islandGetawaysData.overview,
+      highlights: islandGetawaysData.highlights,
+      countries: islandGetawaysCountriesWithImages,
+      bestTime: islandGetawaysData.bestTime,
+      travelTips: islandGetawaysData.travelTips
     }
   }
 
@@ -200,7 +210,7 @@ const Destinations = () => {
           </div>
           <div className="container">
             <div className="hero-content">
-              <p className="hero-subtitle">Explore {currentDestination.name}</p>
+              <p className="hero-subtitle">{region === 'europe' ? translations.exploreEurope : region === 'asia' ? translations.exploreAsia : region === 'middle-east' ? translations.exploreMiddleEast : region === 'africa' ? translations.exploreAfrica : region === 'usa' ? translations.exploreUSA : region === 'island-getaways' ? translations.exploreIslandGetaways : `Explore ${currentDestination.name}`}</p>
               <h1 className="hero-title">{currentDestination.name}</h1>
               <p className="hero-description">{currentDestination.description}</p>
             </div>
@@ -212,8 +222,8 @@ const Destinations = () => {
           <div className="container">
             <div className="overview-content">
               <div className="overview-text">
-                <p className="section-subtitle">About {currentDestination.name}</p>
-                <h2 className="section-title">Discover the Magic</h2>
+                <p className="section-subtitle">{region === 'europe' ? translations.aboutEurope : region === 'asia' ? translations.aboutAsia : region === 'middle-east' ? translations.aboutMiddleEast : region === 'africa' ? translations.aboutAfrica : region === 'usa' ? translations.aboutUSA : region === 'island-getaways' ? translations.aboutIslandGetaways : `About ${currentDestination.name}`}</p>
+                <h2 className="section-title">{region === 'europe' || region === 'asia' || region === 'middle-east' || region === 'africa' || region === 'usa' || region === 'island-getaways' ? translations.discoverTheMagic : 'Discover the Magic'}</h2>
                 <div className="title-divider"></div>
                 <p className="overview-description">{currentDestination.overview}</p>
               </div>
@@ -225,23 +235,84 @@ const Destinations = () => {
         <section className="destination-highlights">
           <div className="container">
             <div className="highlights-header">
-              <p className="section-subtitle">Highlights</p>
-              <h2 className="section-title">What Makes It Special</h2>
+              <p className="section-subtitle">{region === 'europe' || region === 'asia' || region === 'middle-east' || region === 'africa' || region === 'usa' || region === 'island-getaways' ? translations.highlights : 'Highlights'}</p>
+              <h2 className="section-title">{region === 'europe' || region === 'asia' || region === 'middle-east' || region === 'africa' || region === 'usa' || region === 'island-getaways' ? translations.whatMakesItSpecial : 'What Makes It Special'}</h2>
               <div className="title-divider"></div>
             </div>
             <div className="highlights-grid">
               {currentDestination.highlights.map((highlight, index) => {
+                // Get images based on region and highlight title
+                const getHighlightImage = (region, highlightTitle) => {
+                  if (region === 'europe') {
+                    const imageMap = {
+                      'Historic Landmarks': '/destinations-page/europe/historical-landmarks.webp',
+                      'Culinary Excellence': '/destinations-page/europe/culinary-excellence.jpg',
+                      'Art & Culture': '/destinations-page/europe/art-and-culture.jpg',
+                      'Scenic Landscapes': '/destinations-page/europe/scenic-landscapes.jpg'
+                    }
+                    return imageMap[highlightTitle] || 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80'
+                  }
+                  if (region === 'asia') {
+                    const imageMap = {
+                      'Ancient Temples': '/destinations-page/asia/ancient-temples.jpeg',
+                      'Exotic Cuisine': '/destinations-page/asia/exotic-cuisine.webp',
+                      'Rich Traditions': '/destinations-page/asia/rich-traditions.jpg',
+                      'Modern Metropolises': '/destinations-page/asia/modern-metropolises.jpg'
+                    }
+                    return imageMap[highlightTitle] || 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80'
+                  }
+                  if (region === 'middle-east') {
+                    const imageMap = {
+                      'Historic Sites': '/destinations-page/middle-east/Historic-Sites.jpg',
+                      'Luxury Experiences': '/destinations-page/middle-east/Luxury-Experiences.jpg',
+                      'Desert Adventures': '/destinations-page/middle-east/Desert-Adventures.jpg',
+                      'Year-Round Sunshine': '/destinations-page/middle-east/Year-Round-Sunshine.jpg'
+                    }
+                    return imageMap[highlightTitle] || 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80'
+                  }
+                  if (region === 'africa') {
+                    const imageMap = {
+                      'Wildlife Safaris': '/destinations-page/africa/Wildlife-Safaris.jpg',
+                      'Natural Wonders': '/destinations-page/africa/Natural-Wonders.jpg',
+                      'Rich Culture': '/destinations-page/africa/Rich-Culture.jpg',
+                      'Adventure Activities': '/destinations-page/africa/Adventure-Activities.jpg'
+                    }
+                    return imageMap[highlightTitle] || 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80'
+                  }
+                  if (region === 'usa') {
+                    const imageMap = {
+                      'Iconic Cities': '/destinations-page/usa/Iconic-Cities.jpg',
+                      'National Parks': '/destinations-page/usa/National-Parks.jpg',
+                      'Diverse Cuisine': '/destinations-page/usa/Diverse-Cuisine.jpg',
+                      'Entertainment': '/destinations-page/usa/Entertainment.jpg'
+                    }
+                    return imageMap[highlightTitle] || 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80'
+                  }
+                  if (region === 'island-getaways') {
+                    const imageMap = {
+                      'Pristine Beaches': '/destinations-page/island-getaways/Pristine-Beaches.jpg',
+                      'Marine Life': '/destinations-page/island-getaways/Marine-Life.jpg',
+                      'Luxury Resorts': '/destinations-page/island-getaways/Luxury-Resorts.jpg',
+                      'Tropical Paradise': '/destinations-page/island-getaways/Tropical-Paradise.jpg'
+                    }
+                    return imageMap[highlightTitle] || 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80'
+                  }
+                  // Fallback for other regions
                 const highlightImages = [
                   'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80',
                   'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80',
                   'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80',
                   'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80'
                 ]
+                  return highlightImages[index] || highlightImages[0]
+                }
+                
+                const imageUrl = getHighlightImage(region, highlight.title)
                 return (
                   <div 
                     key={index} 
                     className="highlight-card"
-                    style={{backgroundImage: `url(${highlightImages[index]})`}}
+                    style={{backgroundImage: `url(${imageUrl})`}}
                   >
                     <div className="highlight-overlay"></div>
                     <div className="highlight-content-wrapper">
@@ -262,11 +333,11 @@ const Destinations = () => {
         <section className="destination-countries">
           <div className="container">
             <div className="countries-header">
-              <p className="section-subtitle">Popular Destinations</p>
-              <h2 className="section-title">Explore {currentDestination.name}</h2>
+              <p className="section-subtitle">{region === 'europe' || region === 'asia' || region === 'middle-east' || region === 'africa' || region === 'usa' || region === 'island-getaways' ? translations.popularDestinations : 'Popular Destinations'}</p>
+              <h2 className="section-title">{region === 'europe' ? translations.exploreEuropeTitle : region === 'asia' ? translations.exploreAsiaTitle : region === 'middle-east' ? translations.exploreMiddleEastTitle : region === 'africa' ? translations.exploreAfricaTitle : region === 'usa' ? translations.exploreUSATitle : region === 'island-getaways' ? translations.exploreIslandGetawaysTitle : `Explore ${currentDestination.name}`}</h2>
               <div className="title-divider"></div>
               <p className="section-intro">
-                Discover the most captivating destinations within {currentDestination.name}
+                {region === 'europe' ? translations.discoverMostCaptivating : region === 'asia' ? translations.discoverMostCaptivatingAsia : region === 'middle-east' ? translations.discoverMostCaptivatingMiddleEast : region === 'africa' ? translations.discoverMostCaptivatingAfrica : region === 'usa' ? translations.discoverMostCaptivatingUSA : region === 'island-getaways' ? translations.discoverMostCaptivatingIslandGetaways : `Discover the most captivating destinations within ${currentDestination.name}`}
               </p>
             </div>
             <div className="countries-grid">
@@ -281,7 +352,7 @@ const Destinations = () => {
                     <h3>{country.name}</h3>
                     <p>{country.description}</p>
                     <Link to="/get-quote" className="country-link">
-                      Plan Your Trip <i className="fas fa-arrow-right"></i>
+                      {region === 'europe' || region === 'asia' || region === 'middle-east' || region === 'africa' || region === 'usa' || region === 'island-getaways' ? translations.planYourTrip : 'Plan Your Trip'} <i className="fas fa-arrow-right"></i>
                     </Link>
                   </div>
                 </div>
@@ -294,8 +365,8 @@ const Destinations = () => {
         <section className="destination-info">
           <div className="container">
             <div className="info-header">
-              <p className="section-subtitle">Travel Information</p>
-              <h2 className="section-title">Plan Your Journey</h2>
+              <p className="section-subtitle">{region === 'europe' || region === 'asia' || region === 'middle-east' || region === 'africa' || region === 'usa' || region === 'island-getaways' ? translations.travelInformation : 'Travel Information'}</p>
+              <h2 className="section-title">{region === 'europe' || region === 'asia' || region === 'middle-east' || region === 'africa' || region === 'usa' || region === 'island-getaways' ? translations.planYourJourney : 'Plan Your Journey'}</h2>
               <div className="title-divider"></div>
             </div>
             <div className="info-grid">
@@ -304,7 +375,7 @@ const Destinations = () => {
                   <div className="info-icon-wrapper">
                     <i className="fas fa-calendar-alt"></i>
                   </div>
-                  <h3>Best Time to Visit</h3>
+                  <h3>{region === 'europe' || region === 'asia' || region === 'middle-east' || region === 'africa' || region === 'usa' || region === 'island-getaways' ? translations.bestTimeToVisit : 'Best Time to Visit'}</h3>
                 </div>
                 <div className="info-card-content">
                   <div className="best-time-badge">
@@ -312,7 +383,7 @@ const Destinations = () => {
                     <span>{currentDestination.bestTime}</span>
                   </div>
                   <p className="best-time-description">
-                    Plan your visit during these optimal months for the best weather, fewer crowds, and ideal conditions for exploring {currentDestination.name}.
+                    {region === 'europe' ? translations.bestTimeDescription : region === 'asia' ? translations.bestTimeDescriptionAsia : region === 'middle-east' ? translations.bestTimeDescriptionMiddleEast : region === 'africa' ? translations.bestTimeDescriptionAfrica : region === 'usa' ? translations.bestTimeDescriptionUSA : region === 'island-getaways' ? translations.bestTimeDescriptionIslandGetaways : `Plan your visit during these optimal months for the best weather, fewer crowds, and ideal conditions for exploring ${currentDestination.name}.`}
                   </p>
                 </div>
               </div>
@@ -321,7 +392,7 @@ const Destinations = () => {
                   <div className="info-icon-wrapper">
                     <i className="fas fa-lightbulb"></i>
                   </div>
-                  <h3>Travel Tips</h3>
+                  <h3>{region === 'europe' || region === 'asia' || region === 'middle-east' || region === 'africa' || region === 'usa' || region === 'island-getaways' ? translations.travelTips : 'Travel Tips'}</h3>
                 </div>
                 <div className="info-card-content">
                   <ul className="tips-list">
@@ -344,10 +415,10 @@ const Destinations = () => {
         <section className="destination-cta">
           <div className="container">
             <div className="cta-content">
-              <h2>Ready to Explore {currentDestination.name}?</h2>
-              <p>Let our travel experts create a customized itinerary perfect for you</p>
+              <h2>{region === 'europe' ? translations.readyToExploreEurope : region === 'asia' ? translations.readyToExploreAsia : region === 'middle-east' ? translations.readyToExploreMiddleEast : region === 'africa' ? translations.readyToExploreAfrica : region === 'usa' ? translations.readyToExploreUSA : region === 'island-getaways' ? translations.readyToExploreIslandGetaways : `Ready to Explore ${currentDestination.name}?`}</h2>
+              <p>{region === 'europe' || region === 'asia' || region === 'middle-east' || region === 'africa' || region === 'usa' || region === 'island-getaways' ? translations.readyToExploreDesc : 'Let our travel experts create a customised itinerary perfect for you'}</p>
               <Link to="/get-quote" className="btn btn-primary btn-large">
-                <span>Get a Quote</span>
+                <span>{region === 'europe' || region === 'asia' || region === 'middle-east' || region === 'africa' || region === 'usa' || region === 'island-getaways' ? translations.getAQuote : 'Get a Quote'}</span>
                 <i className="fas fa-arrow-right"></i>
               </Link>
             </div>
@@ -371,9 +442,9 @@ const Destinations = () => {
         </div>
         <div className="container">
           <div className="hero-content">
-            <p className="hero-subtitle">Explore the World</p>
-            <h1 className="hero-title">Our Destinations</h1>
-            <p className="hero-description">Your Journey, Our Expertise</p>
+            <p className="hero-subtitle">{translations.exploreTheWorld}</p>
+            <h1 className="hero-title">{translations.ourDestinations}</h1>
+            <p className="hero-description">{translations.yourJourneyOurExpertise}</p>
           </div>
         </div>
       </section>
@@ -381,9 +452,7 @@ const Destinations = () => {
       <section className="destinations-content">
         <div className="container">
           <p className="intro-text">
-            From the romantic streets of Paris to the exotic beaches of the Maldives, 
-            we offer carefully curated destinations across the globe. Choose your dream 
-            destination and let us craft the perfect journey for you.
+            {translations.introText}
           </p>
           <div className="regions-grid">
             {Object.entries(destinationsData).map(([key, region]) => (
@@ -395,7 +464,7 @@ const Destinations = () => {
                 <div className="region-content">
                   <h3>{region.name}</h3>
                   <p>{region.description}</p>
-                  <span className="region-link">Explore <i className="fas fa-arrow-right"></i></span>
+                  <span className="region-link">{translations.explore} <i className="fas fa-arrow-right"></i></span>
                 </div>
               </Link>
             ))}

@@ -150,10 +150,10 @@
 
 /* Values Section */
 .values-section {
-  padding: 6rem 0;
+  padding: 7rem 0;
   background: var(--black);
   position: relative;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .values-section::before {
@@ -199,6 +199,8 @@
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 2.5rem;
   margin-top: 3rem;
+  padding: 0;
+  overflow: visible;
 }
 
 .value-card {
@@ -209,13 +211,14 @@
   background-position: center;
   background-repeat: no-repeat;
   border: 2px solid rgba(217, 185, 96, 0.2);
-  overflow: hidden;
+  overflow: visible;
   text-align: left;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
   min-height: 350px;
   display: flex;
   align-items: flex-end;
   transition: none !important;
+  margin: 0;
 }
 
 .value-card:hover {
@@ -242,6 +245,8 @@
   position: relative;
   z-index: 2;
   width: 100%;
+  padding: 0;
+  margin: 0;
 }
 
 .value-icon-wrapper {
@@ -478,6 +483,11 @@
   .why-choose-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 2rem;
+    overflow: visible;
+  }
+  
+  .value-card {
+    overflow: visible;
   }
 }
 
@@ -518,11 +528,13 @@
   .why-choose-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
+    overflow: visible;
   }
 
   .value-card {
     min-height: 300px;
     padding: 2.5rem 2rem;
+    overflow: visible;
   }
 
   .commitment-text {
@@ -597,6 +609,7 @@
   .value-card {
     min-height: 280px;
     padding: 2rem 1.5rem;
+    overflow: visible;
   }
 
   .value-icon-wrapper {

@@ -2,9 +2,15 @@ import { useState } from 'react'
 import axios from 'axios'
 import { collection, addDoc } from 'firebase/firestore'
 import { db } from '../config/firebase'
+import { EMAIL_CONFIG } from '../config/emailConfig'
+import { useLanguage } from '../context/LanguageContext'
+import { getQuoteTranslations } from '../translations/getQuote'
 import './GetQuote.css'
 
 const GetQuote = () => {
+  const { currentLanguage } = useLanguage()
+  const translations = getQuoteTranslations[currentLanguage] || getQuoteTranslations.en
+  
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -12,7 +18,7 @@ const GetQuote = () => {
     destination: '',
     travelDate: '',
     duration: '',
-    travelers: '',
+    travellers: '',
     budget: '',
     message: '',
     package: ''
@@ -33,17 +39,22 @@ const GetQuote = () => {
     setSubmitStatus(null)
 
     try {
-      // Save to Firebase
+      // Save to Firebase (optional - form will still work if this fails)
+      try {
       await addDoc(collection(db, 'quotes'), {
         ...formData,
         timestamp: new Date(),
         status: 'new'
       })
+      } catch (firebaseError) {
+        // Log Firebase error but continue with email sending
+        console.warn('Firebase save failed (this is optional):', firebaseError)
+      }
 
       // Send email via PHP API
       await axios.post('/api/send-email.php', {
-        to: 'info@acedestinations.com',
-        subject: `New Quote Request from ${formData.name}`,
+        to: EMAIL_CONFIG.CONTACT_EMAIL,
+        subject: EMAIL_CONFIG.SUBJECTS.QUOTE,
         message: `
           Name: ${formData.name}
           Email: ${formData.email}
@@ -51,7 +62,7 @@ const GetQuote = () => {
           Destination: ${formData.destination}
           Travel Date: ${formData.travelDate}
           Duration: ${formData.duration}
-          Travelers: ${formData.travelers}
+          Travellers: ${formData.travellers}
           Budget: ${formData.budget}
           Package: ${formData.package}
           Message: ${formData.message}
@@ -66,7 +77,7 @@ const GetQuote = () => {
         destination: '',
         travelDate: '',
         duration: '',
-        travelers: '',
+        travellers: '',
         budget: '',
         message: '',
         package: ''
@@ -93,10 +104,10 @@ const GetQuote = () => {
         </div>
         <div className="container">
           <div className="hero-content">
-            <p className="hero-subtitle">Plan Your Journey</p>
-            <h1 className="hero-title">Get a Quote</h1>
+            <p className="hero-subtitle">{translations.planYourJourney}</p>
+            <h1 className="hero-title">{translations.getAQuote}</h1>
             <p className="hero-description">
-              Tell us about your dream trip and our travel experts will create a customized quote tailored to your preferences and budget.
+              {translations.heroDescription}
             </p>
           </div>
         </div>
@@ -109,11 +120,11 @@ const GetQuote = () => {
             {/* Left Column - Information */}
             <div className="quote-info-section">
               <div className="info-header">
-                <p className="section-subtitle">Why Choose Us</p>
-                <h2 className="section-title">Your Trusted Travel Partner</h2>
+                <p className="section-subtitle">{translations.whyChooseUs}</p>
+                <h2 className="section-title">{translations.yourTrustedTravelPartner}</h2>
                 <div className="title-divider"></div>
                 <p className="section-intro">
-                  We're committed to making your travel dreams come true. Fill out the form and let our experts handle the rest.
+                  {translations.infoIntro}
                 </p>
               </div>
 
@@ -122,45 +133,45 @@ const GetQuote = () => {
                   <div className="benefit-icon-wrapper">
                     <i className="fas fa-route"></i>
                   </div>
-                  <h3>Customized Itineraries</h3>
-                  <p>Tailored travel plans designed specifically for your preferences, interests, and budget.</p>
+                  <h3>{translations.customisedItineraries}</h3>
+                  <p>{translations.customisedItinerariesDesc}</p>
                 </div>
 
                 <div className="benefit-card">
                   <div className="benefit-icon-wrapper">
                     <i className="fas fa-hand-holding-usd"></i>
                   </div>
-                  <h3>Best Price Guarantee</h3>
-                  <p>We work with trusted partners to ensure you get the best value for your money.</p>
+                  <h3>{translations.bestPriceGuarantee}</h3>
+                  <p>{translations.bestPriceGuaranteeDesc}</p>
                 </div>
 
                 <div className="benefit-card">
                   <div className="benefit-icon-wrapper">
                     <i className="fas fa-headset"></i>
                   </div>
-                  <h3>24/7 Support</h3>
-                  <p>Our dedicated team is available around the clock to assist you throughout your journey.</p>
+                  <h3>{translations.support247}</h3>
+                  <p>{translations.support247Desc}</p>
                 </div>
 
                 <div className="benefit-card">
                   <div className="benefit-icon-wrapper">
                     <i className="fas fa-user-tie"></i>
                   </div>
-                  <h3>Expert Guidance</h3>
-                  <p>Years of experience and local knowledge to help you discover hidden gems and authentic experiences.</p>
+                  <h3>{translations.expertGuidance}</h3>
+                  <p>{translations.expertGuidanceDesc}</p>
                 </div>
               </div>
 
               <div className="contact-quick">
-                <h3>Quick Contact</h3>
+                <h3>{translations.quickContact}</h3>
                 <div className="quick-contact-items">
                   <a href="tel:+447377675506" className="quick-contact-item">
                     <i className="fas fa-phone-alt"></i>
                     <span>+44 7377675506</span>
                   </a>
-                  <a href="mailto:info@ace-destinations.com" className="quick-contact-item">
+                  <a href={`mailto:${EMAIL_CONFIG.DISPLAY_EMAIL}`} className="quick-contact-item">
                     <i className="fas fa-envelope"></i>
-                    <span>info@ace-destinations.com</span>
+                    <span>{EMAIL_CONFIG.DISPLAY_EMAIL}</span>
                   </a>
                 </div>
               </div>
@@ -169,16 +180,16 @@ const GetQuote = () => {
             {/* Right Column - Quote Form */}
             <div className="quote-form-section">
               <div className="form-header">
-                <h2 className="form-title">Request a Custom Quote</h2>
+                <h2 className="form-title">{translations.requestCustomQuote}</h2>
                 <p className="form-intro">
-                  Tell us about your dream trip and we'll craft a personalized itinerary for you.
+                  {translations.formIntro}
                 </p>
               </div>
 
               <form className="quote-form" onSubmit={handleSubmit}>
                 <div className="form-row">
                   <div className="form-group">
-                    <label htmlFor="name">Full Name *</label>
+                    <label htmlFor="name">{translations.fullNameRequired}</label>
                     <input
                       type="text"
                       id="name"
@@ -186,11 +197,11 @@ const GetQuote = () => {
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      placeholder="Enter your full name"
+                      placeholder={translations.enterFullName}
                     />
                   </div>
                   <div className="form-group">
-                    <label htmlFor="email">Email Address *</label>
+                    <label htmlFor="email">{translations.emailAddressRequired}</label>
                     <input
                       type="email"
                       id="email"
@@ -198,14 +209,14 @@ const GetQuote = () => {
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      placeholder="Enter your email address"
+                      placeholder={translations.enterEmailAddress}
                     />
                   </div>
                 </div>
 
                 <div className="form-row">
                   <div className="form-group">
-                    <label htmlFor="phone">Phone Number *</label>
+                    <label htmlFor="phone">{translations.phoneNumberRequired}</label>
                     <input
                       type="tel"
                       id="phone"
@@ -213,25 +224,25 @@ const GetQuote = () => {
                       value={formData.phone}
                       onChange={handleChange}
                       required
-                      placeholder="Enter your phone number"
+                      placeholder={translations.enterPhoneNumber}
                     />
                   </div>
                   <div className="form-group">
-                    <label htmlFor="destination">Destination</label>
+                    <label htmlFor="destination">{translations.destination}</label>
                     <input
                       type="text"
                       id="destination"
                       name="destination"
                       value={formData.destination}
                       onChange={handleChange}
-                      placeholder="e.g., Maldives, Paris, Thailand"
+                      placeholder={translations.destinationExample}
                     />
                   </div>
                 </div>
 
                 <div className="form-row">
                   <div className="form-group">
-                    <label htmlFor="travelDate">Preferred Travel Date</label>
+                    <label htmlFor="travelDate">{translations.preferredTravelDate}</label>
                     <input
                       type="date"
                       id="travelDate"
@@ -241,88 +252,88 @@ const GetQuote = () => {
                     />
                   </div>
                   <div className="form-group">
-                    <label htmlFor="duration">Duration</label>
+                    <label htmlFor="duration">{translations.duration}</label>
                     <select
                       id="duration"
                       name="duration"
                       value={formData.duration}
                       onChange={handleChange}
                     >
-                      <option value="">Select duration</option>
-                      <option value="3-5 days">3-5 days</option>
-                      <option value="6-8 days">6-8 days</option>
-                      <option value="9-12 days">9-12 days</option>
-                      <option value="13+ days">13+ days</option>
+                      <option value="">{translations.selectDuration}</option>
+                      <option value="3-5 days">{translations.duration3to5}</option>
+                      <option value="6-8 days">{translations.duration6to8}</option>
+                      <option value="9-12 days">{translations.duration9to12}</option>
+                      <option value="13+ days">{translations.duration13plus}</option>
                     </select>
                   </div>
                 </div>
 
                 <div className="form-row">
                   <div className="form-group">
-                    <label htmlFor="travelers">Number of Travelers</label>
+                    <label htmlFor="travellers">{translations.numberOfTravellers}</label>
                     <input
                       type="number"
-                      id="travelers"
-                      name="travelers"
-                      value={formData.travelers}
+                      id="travellers"
+                      name="travellers"
+                      value={formData.travellers}
                       onChange={handleChange}
                       min="1"
-                      placeholder="Number of people"
+                      placeholder={translations.numberOfPeople}
                     />
                   </div>
                   <div className="form-group">
-                    <label htmlFor="budget">Budget Range</label>
+                    <label htmlFor="budget">{translations.budgetRange}</label>
                     <select
                       id="budget"
                       name="budget"
                       value={formData.budget}
                       onChange={handleChange}
                     >
-                      <option value="">Select budget</option>
-                      <option value="Under £1,000">Under £1,000</option>
-                      <option value="£1,000 - £2,000">£1,000 - £2,000</option>
-                      <option value="£2,000 - £3,000">£2,000 - £3,000</option>
-                      <option value="£3,000 - £5,000">£3,000 - £5,000</option>
-                      <option value="Over £5,000">Over £5,000</option>
+                      <option value="">{translations.selectBudget}</option>
+                      <option value="Under £1,000">{translations.budgetUnder1000}</option>
+                      <option value="£1,000 - £2,000">{translations.budget1000to2000}</option>
+                      <option value="£2,000 - £3,000">{translations.budget2000to3000}</option>
+                      <option value="£3,000 - £5,000">{translations.budget3000to5000}</option>
+                      <option value="Over £5,000">{translations.budgetOver5000}</option>
                     </select>
                   </div>
                 </div>
 
                 <div className="form-group">
-                  <label htmlFor="package">Interested Package (Optional)</label>
+                  <label htmlFor="package">{translations.interestedPackage}</label>
                   <input
                     type="text"
                     id="package"
                     name="package"
                     value={formData.package}
                     onChange={handleChange}
-                    placeholder="e.g., Honeymoon in Maldives"
+                    placeholder={translations.packageExample}
                   />
                 </div>
 
                 <div className="form-group">
-                  <label htmlFor="message">Additional Details</label>
+                  <label htmlFor="message">{translations.additionalDetails}</label>
                   <textarea
                     id="message"
                     name="message"
                     value={formData.message}
                     onChange={handleChange}
                     rows="5"
-                    placeholder="Tell us about your travel preferences, special requirements, or any questions you have..."
+                    placeholder={translations.additionalDetailsPlaceholder}
                   ></textarea>
                 </div>
 
                 {submitStatus === 'success' && (
                   <div className="form-message success">
                     <i className="fas fa-check-circle"></i>
-                    Thank you! We've received your request and will contact you within 24 hours.
+                    {translations.successMessage}
                   </div>
                 )}
 
                 {submitStatus === 'error' && (
                   <div className="form-message error">
                     <i className="fas fa-exclamation-circle"></i>
-                    There was an error submitting your request. Please try again.
+                    {translations.errorMessage}
                   </div>
                 )}
 
@@ -330,11 +341,11 @@ const GetQuote = () => {
                   {isSubmitting ? (
                     <>
                       <i className="fas fa-spinner fa-spin"></i>
-                      Submitting...
+                      {translations.submitting}
                     </>
                   ) : (
                     <>
-                      <span>Submit Request</span>
+                      <span>{translations.submitRequest}</span>
                       <i className="fas fa-arrow-right"></i>
                     </>
                   )}

@@ -1,27 +1,44 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { blogPosts } from '../data/blogData'
+import { useLanguage } from '../context/LanguageContext'
+import { getBlogPosts } from '../data/blogData'
+import { blogTranslations } from '../translations/blog'
 import './BlogDetail.css'
 
 const BlogDetail = () => {
   const { slug } = useParams()
+  const { currentLanguage } = useLanguage()
+  const translations = blogTranslations[currentLanguage] || blogTranslations.en
   const [blogPost, setBlogPost] = useState(null)
 
   useEffect(() => {
     window.scrollTo(0, 0)
-    const post = blogPosts.find(p => p.slug === slug)
-    setBlogPost(post)
-  }, [slug])
+    const posts = getBlogPosts(currentLanguage)
+    const post = posts.find(p => p.slug === slug)
+    if (post) {
+      // Get translated category and read time
+      const categoryKey = post.category.toLowerCase().replace(/\s+/g, '')
+      const translatedCategory = translations[categoryKey] || post.category
+      const translatedReadTime = post.readTime.replace('min read', translations.minRead)
+      setBlogPost({
+        ...post,
+        category: translatedCategory,
+        readTime: translatedReadTime
+      })
+    } else {
+      setBlogPost(null)
+    }
+  }, [slug, currentLanguage])
 
   if (!blogPost) {
     return (
       <div className="blog-detail-page">
         <div className="container">
           <div className="not-found">
-            <h2>Blog Post Not Found</h2>
-            <p>We couldn't find a blog post with that title.</p>
+            <h2>{currentLanguage === 'ar' ? 'المقال غير موجود' : currentLanguage === 'fr' ? 'Article Non Trouvé' : currentLanguage === 'es' ? 'Artículo No Encontrado' : currentLanguage === 'de' ? 'Artikel Nicht Gefunden' : currentLanguage === 'it' ? 'Articolo Non Trovato' : 'Blog Post Not Found'}</h2>
+            <p>{currentLanguage === 'ar' ? 'لم نتمكن من العثور على مقال بهذا العنوان.' : currentLanguage === 'fr' ? 'Nous n\'avons pas pu trouver d\'article avec ce titre.' : currentLanguage === 'es' ? 'No pudimos encontrar un artículo con ese título.' : currentLanguage === 'de' ? 'Wir konnten keinen Artikel mit diesem Titel finden.' : currentLanguage === 'it' ? 'Non siamo riusciti a trovare un articolo con quel titolo.' : 'We couldn\'t find a blog post with that title.'}</p>
             <Link to="/blog" className="btn btn-primary">
-              Back to Blog
+              {currentLanguage === 'ar' ? 'العودة إلى المدونة' : currentLanguage === 'fr' ? 'Retour au Blog' : currentLanguage === 'es' ? 'Volver al Blog' : currentLanguage === 'de' ? 'Zurück zum Blog' : currentLanguage === 'it' ? 'Torna al Blog' : 'Back to Blog'}
             </Link>
           </div>
         </div>
@@ -62,7 +79,7 @@ const BlogDetail = () => {
               
               {/* Social Share Section */}
               <div className="social-share-section">
-                <h4>Share this article</h4>
+                <h4>{currentLanguage === 'ar' ? 'شارك هذه المقالة' : currentLanguage === 'fr' ? 'Partager cet article' : currentLanguage === 'es' ? 'Compartir este artículo' : currentLanguage === 'de' ? 'Diesen Artikel teilen' : currentLanguage === 'it' ? 'Condividi questo articolo' : 'Share this article'}</h4>
                 <div className="social-share-buttons">
                   <a
                     href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`}
@@ -73,16 +90,6 @@ const BlogDetail = () => {
                   >
                     <i className="fab fa-facebook-f"></i>
                     <span>Facebook</span>
-                  </a>
-                  <a
-                    href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(blogPost.title)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="social-share-btn twitter"
-                    aria-label="Share on Twitter"
-                  >
-                    <i className="fab fa-twitter"></i>
-                    <span>Twitter</span>
                   </a>
                   <a
                     href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(window.location.href)}&title=${encodeURIComponent(blogPost.title)}`}
@@ -122,35 +129,35 @@ const BlogDetail = () => {
             {/* Sidebar */}
             <aside className="blog-sidebar">
               <div className="sidebar-widget">
-                <h3>Quick Links</h3>
+                <h3>{currentLanguage === 'ar' ? 'روابط سريعة' : currentLanguage === 'fr' ? 'Liens Rapides' : currentLanguage === 'es' ? 'Enlaces Rápidos' : currentLanguage === 'de' ? 'Schnelllinks' : currentLanguage === 'it' ? 'Link Rapidi' : 'Quick Links'}</h3>
                 <div className="quick-links">
                   <Link to="/travel-packages" className="quick-link-item">
                     <i className="fas fa-suitcase"></i>
-                    <span>Travel Packages</span>
+                    <span>{currentLanguage === 'ar' ? 'حزم السفر' : currentLanguage === 'fr' ? 'Forfaits de Voyage' : currentLanguage === 'es' ? 'Paquetes de Viaje' : currentLanguage === 'de' ? 'Reisepakete' : currentLanguage === 'it' ? 'Pacchetti di Viaggio' : 'Travel Packages'}</span>
                   </Link>
                   <Link to="/destinations" className="quick-link-item">
                     <i className="fas fa-map-marker-alt"></i>
-                    <span>Destinations</span>
+                    <span>{currentLanguage === 'ar' ? 'الوجهات' : currentLanguage === 'fr' ? 'Destinations' : currentLanguage === 'es' ? 'Destinos' : currentLanguage === 'de' ? 'Reiseziele' : currentLanguage === 'it' ? 'Destinazioni' : 'Destinations'}</span>
                   </Link>
                   <Link to="/flights-hotels" className="quick-link-item">
                     <i className="fas fa-plane"></i>
-                    <span>Flights & Hotels</span>
+                    <span>{currentLanguage === 'ar' ? 'الرحلات والفنادق' : currentLanguage === 'fr' ? 'Vols et Hôtels' : currentLanguage === 'es' ? 'Vuelos y Hoteles' : currentLanguage === 'de' ? 'Flüge & Hotels' : currentLanguage === 'it' ? 'Voli e Hotel' : 'Flights & Hotels'}</span>
                   </Link>
                   <Link to="/gallery" className="quick-link-item">
                     <i className="fas fa-images"></i>
-                    <span>Gallery</span>
+                    <span>{currentLanguage === 'ar' ? 'المعرض' : currentLanguage === 'fr' ? 'Galerie' : currentLanguage === 'es' ? 'Galería' : currentLanguage === 'de' ? 'Galerie' : currentLanguage === 'it' ? 'Galleria' : 'Gallery'}</span>
                   </Link>
                   <Link to="/contact" className="quick-link-item">
                     <i className="fas fa-envelope"></i>
-                    <span>Contact Us</span>
+                    <span>{currentLanguage === 'ar' ? 'اتصل بنا' : currentLanguage === 'fr' ? 'Contactez-Nous' : currentLanguage === 'es' ? 'Contáctenos' : currentLanguage === 'de' ? 'Kontaktieren Sie Uns' : currentLanguage === 'it' ? 'Contattaci' : 'Contact Us'}</span>
                   </Link>
                 </div>
               </div>
 
               <div className="sidebar-widget">
-                <h3>Related Posts</h3>
+                <h3>{currentLanguage === 'ar' ? 'مقالات ذات صلة' : currentLanguage === 'fr' ? 'Articles Connexes' : currentLanguage === 'es' ? 'Artículos Relacionados' : currentLanguage === 'de' ? 'Verwandte Artikel' : currentLanguage === 'it' ? 'Articoli Correlati' : 'Related Posts'}</h3>
                 <div className="related-posts">
-                  {blogPosts
+                  {getBlogPosts(currentLanguage)
                     .filter(post => post.id !== blogPost.id)
                     .slice(0, 2)
                     .map(post => (
@@ -166,10 +173,10 @@ const BlogDetail = () => {
               </div>
 
               <div className="sidebar-widget">
-                <h3>Get a Quote</h3>
-                <p>Ready to plan your next adventure? Let our travel experts create a customized itinerary for you.</p>
+                <h3>{currentLanguage === 'ar' ? 'احصل على عرض سعر' : currentLanguage === 'fr' ? 'Obtenir un Devis' : currentLanguage === 'es' ? 'Obtener Cotización' : currentLanguage === 'de' ? 'Angebot Erhalten' : currentLanguage === 'it' ? 'Ottieni un Preventivo' : 'Get a Quote'}</h3>
+                <p>{currentLanguage === 'ar' ? 'هل أنت مستعد لتخطيط مغامرتك القادمة؟ دع خبراء السفر لدينا ينشئون خط سير مخصص لك.' : currentLanguage === 'fr' ? 'Prêt à planifier votre prochaine aventure? Laissez nos experts en voyage créer un itinéraire personnalisé pour vous.' : currentLanguage === 'es' ? '¿Listo para planificar tu próxima aventura? Deja que nuestros expertos en viajes creen un itinerario personalizado para ti.' : currentLanguage === 'de' ? 'Bereit, Ihr nächstes Abenteuer zu planen? Lassen Sie unsere Reiseexperten ein personalisiertes Reiseprogramm für Sie erstellen.' : currentLanguage === 'it' ? 'Pronto a pianificare la tua prossima avventura? Lascia che i nostri esperti di viaggio creino un itinerario personalizzato per te.' : 'Ready to plan your next adventure? Let our travel experts create a customized itinerary for you.'}</p>
                 <Link to="/get-quote" className="btn btn-primary btn-full">
-                  Request a Quote
+                  {currentLanguage === 'ar' ? 'طلب عرض سعر' : currentLanguage === 'fr' ? 'Demander un Devis' : currentLanguage === 'es' ? 'Solicitar Cotización' : currentLanguage === 'de' ? 'Angebot Anfordern' : currentLanguage === 'it' ? 'Richiedi un Preventivo' : 'Request a Quote'}
                 </Link>
               </div>
             </aside>
@@ -181,14 +188,14 @@ const BlogDetail = () => {
       <section className="blog-cta-section">
         <div className="container">
           <div className="cta-content">
-            <h2>Ready to Start Your Journey?</h2>
-            <p>Let our travel experts help you plan the perfect trip</p>
+            <h2>{currentLanguage === 'ar' ? 'هل أنت مستعد لبدء رحلتك؟' : currentLanguage === 'fr' ? 'Prêt à Commencer Votre Voyage?' : currentLanguage === 'es' ? '¿Listo para Comenzar Tu Viaje?' : currentLanguage === 'de' ? 'Bereit, Ihre Reise Zu Beginnen?' : currentLanguage === 'it' ? 'Pronto a Iniziare Il Tuo Viaggio?' : 'Ready to Start Your Journey?'}</h2>
+            <p>{currentLanguage === 'ar' ? 'دع خبراء السفر لدينا يساعدونك في تخطيط الرحلة المثالية' : currentLanguage === 'fr' ? 'Laissez nos experts en voyage vous aider à planifier le voyage parfait' : currentLanguage === 'es' ? 'Deja que nuestros expertos en viajes te ayuden a planificar el viaje perfecto' : currentLanguage === 'de' ? 'Lassen Sie unsere Reiseexperten Ihnen helfen, die perfekte Reise zu planen' : currentLanguage === 'it' ? 'Lascia che i nostri esperti di viaggio ti aiutino a pianificare il viaggio perfetto' : 'Let our travel experts help you plan the perfect trip'}</p>
             <div className="cta-buttons">
               <Link to="/get-quote" className="btn btn-primary btn-large">
-                Get a Quote
+                {currentLanguage === 'ar' ? 'احصل على عرض سعر' : currentLanguage === 'fr' ? 'Obtenir un Devis' : currentLanguage === 'es' ? 'Obtener Cotización' : currentLanguage === 'de' ? 'Angebot Erhalten' : currentLanguage === 'it' ? 'Ottieni un Preventivo' : 'Get a Quote'}
               </Link>
               <Link to="/travel-packages" className="btn btn-secondary btn-large">
-                View Packages
+                {currentLanguage === 'ar' ? 'عرض الحزم' : currentLanguage === 'fr' ? 'Voir les Forfaits' : currentLanguage === 'es' ? 'Ver Paquetes' : currentLanguage === 'de' ? 'Pakete Ansehen' : currentLanguage === 'it' ? 'Vedi Pacchetti' : 'View Packages'}
               </Link>
             </div>
           </div>

@@ -1,11 +1,19 @@
 import React, { useState, useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { packagesData } from '../data/packagesData'
+import { getPackages } from '../data/packagesData'
+import { useLanguage } from '../context/LanguageContext'
+import { travelPackagesTranslations } from '../translations/travelPackages'
 import './TravelPackages.css'
 
 const TravelPackages = () => {
+  const { currentLanguage } = useLanguage()
+  const translations = travelPackagesTranslations[currentLanguage] || travelPackagesTranslations.en
+  
   const [searchParams, setSearchParams] = useSearchParams()
   const categoryFromUrl = searchParams.get('category')
+
+  // Get translated packages
+  const packagesData = getPackages(currentLanguage)
 
   // Map packages to match home page structure
   const packages = packagesData.map(pkg => ({
@@ -21,6 +29,18 @@ const TravelPackages = () => {
     image: pkg.image || pkg.featuredImage
   }))
 
+  // Categories with translations
+  const categoryMap = {
+    'All': translations.all,
+    'Romantic': translations.romantic,
+    'Family': translations.family,
+    'Cultural': translations.cultural,
+    'Luxury': translations.luxury,
+    'Beach': translations.beach,
+    'Adventure': translations.adventure,
+    'Cruise': translations.cruise
+  }
+  
   const categories = ['All', 'Romantic', 'Family', 'Cultural', 'Luxury', 'Beach', 'Adventure', 'Cruise']
   const [selectedCategory, setSelectedCategory] = useState(categoryFromUrl || 'All')
 
@@ -58,7 +78,7 @@ const TravelPackages = () => {
       <section className="packages-hero">
         <div className="hero-background">
           <img 
-            src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1600&q=80" 
+            src="/travel-packages-page.jpg" 
             alt="Travel Packages" 
             className="hero-image"
           />
@@ -66,9 +86,9 @@ const TravelPackages = () => {
         </div>
         <div className="container">
           <div className="hero-content">
-            <p className="hero-subtitle">Curated Experiences</p>
-            <h1 className="hero-title">Travel Packages</h1>
-            <p className="hero-description">Discover our handpicked travel experiences designed for every type of traveler</p>
+            <p className="hero-subtitle">{translations.curatedExperiences}</p>
+            <h1 className="hero-title">{translations.travelPackages}</h1>
+            <p className="hero-description">{translations.heroDescription}</p>
           </div>
         </div>
       </section>
@@ -76,7 +96,7 @@ const TravelPackages = () => {
       <section className="packages-content">
         <div className="container">
           <div className="filter-section">
-            <h3>Filter by Category</h3>
+            <h3>{translations.filterByCategory}</h3>
             <div className="category-filters">
               {categories.map(category => (
                 <button
@@ -84,7 +104,7 @@ const TravelPackages = () => {
                   className={`filter-btn ${selectedCategory === category ? 'active' : ''}`}
                   onClick={() => handleCategoryChange(category)}
                 >
-                  {category}
+                  {categoryMap[category]}
                 </button>
               ))}
             </div>
@@ -111,11 +131,12 @@ const TravelPackages = () => {
                   <p className="package-description">{pkg.description}</p>
                   <div className="package-footer">
                     <div className="package-price-section">
+                      <span className="package-price-from">{translations.from}</span>
                       <span className="package-price-value">{pkg.price}</span>
                       <span className="package-price-type">{pkg.priceType}</span>
                     </div>
                     <div className="package-cta-button">
-                      View Details
+                      {translations.viewDetails}
                     </div>
                   </div>
                 </div>

@@ -1,51 +1,56 @@
 import { useState } from 'react'
+import { useLanguage } from '../context/LanguageContext'
+import { galleryTranslations } from '../translations/gallery'
 import './Gallery.css'
 
 const Gallery = () => {
+  const { currentLanguage } = useLanguage()
+  const translations = galleryTranslations[currentLanguage] || galleryTranslations.en
+  
   const [selectedImage, setSelectedImage] = useState(null)
 
   const galleryImages = [
     // Destinations
-    { id: 1, category: 'Destinations', url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80', title: 'Maldives Paradise' },
-    { id: 2, category: 'Destinations', url: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&q=80', title: 'European Charm' },
-    { id: 3, category: 'Destinations', url: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200&q=80', title: 'Paris Romance' },
-    { id: 4, category: 'Destinations', url: 'https://images.unsplash.com/photo-1519904981063-b0cf448d479e?w=1200&q=80', title: 'Dubai Luxury' },
-    { id: 5, category: 'Destinations', url: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200&q=80', title: 'Bali Beauty' },
-    { id: 6, category: 'Destinations', url: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1200&q=80', title: 'Tokyo Culture' },
-    { id: 7, category: 'Destinations', url: 'https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=1200&q=80', title: 'Greek Islands' },
-    { id: 8, category: 'Destinations', url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80', title: 'African Safari' },
+    { id: 1, category: 'Destinations', url: '/honeymoon.jpg', title: 'Maldives Paradise' },
+    { id: 2, category: 'Destinations', url: '/popular-destinations/europe.jpg', title: 'European Charm' },
+    { id: 3, category: 'Destinations', url: '/destinations-page/europe/spain.webp', title: 'Paris Romance' },
+    { id: 4, category: 'Destinations', url: '/travel-packages/dubai-package/dubai-luxury-gateway.jpg', title: 'Dubai Luxury' },
+    { id: 5, category: 'Destinations', url: '/popular-destinations/asia.jpg', title: 'Bali Beauty' },
+    { id: 6, category: 'Destinations', url: '/destinations-page/asia/south-korea.jpeg', title: 'Tokyo Culture' },
+    { id: 7, category: 'Destinations', url: '/popular-destinations/island-gateway.png', title: 'Greek Islands' },
+    { id: 8, category: 'Destinations', url: '/popular-destinations/africa.jpg', title: 'African Safari' },
     
     // Hotels
-    { id: 9, category: 'Hotels', url: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&q=80', title: 'Luxury Resort' },
-    { id: 10, category: 'Hotels', url: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1200&q=80', title: 'Beachfront Villa' },
-    { id: 11, category: 'Hotels', url: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200&q=80', title: 'Overwater Bungalow' },
-    { id: 12, category: 'Hotels', url: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=1200&q=80', title: 'Mountain Lodge' },
-    { id: 13, category: 'Hotels', url: 'https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?w=1200&q=80', title: 'City Hotel' },
-    { id: 14, category: 'Hotels', url: 'https://images.unsplash.com/photo-1520250497591-112f2f9a13b1?w=1200&q=80', title: 'Desert Resort' },
+    { id: 9, category: 'Hotels', url: '/hotel-reservation.jpg', title: 'Luxury Resort' },
+    { id: 10, category: 'Hotels', url: '/about-page/luxury.webp', title: 'Beachfront Villa' },
+    { id: 11, category: 'Hotels', url: '/luxury-accommodations.webp', title: 'Overwater Bungalow' },
+    { id: 12, category: 'Hotels', url: '/destinations-page/europe/netherlands.avif', title: 'Mountain Lodge' },
+    { id: 13, category: 'Hotels', url: '/premium-service.webp', title: 'City Hotel' },
+    { id: 14, category: 'Hotels', url: '/expert-planning.webp', title: 'Desert Resort' },
     
     // Activities
-    { id: 15, category: 'Activities', url: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1200&q=80', title: 'Cruise Adventure' },
-    { id: 16, category: 'Activities', url: 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=1200&q=80', title: 'Snorkeling' },
-    { id: 17, category: 'Activities', url: 'https://images.unsplash.com/photo-1526137844794-45f1041f397a?w=1200&q=80', title: 'Hiking Trail' },
-    { id: 18, category: 'Activities', url: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1200&q=80', title: 'Safari Tour' },
-    { id: 19, category: 'Activities', url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80', title: 'Wildlife Viewing' },
-    { id: 20, category: 'Activities', url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80', title: 'Water Sports' },
+    { id: 15, category: 'Activities', url: '/travel-packages/caribbean-cruise/caribbean-cruise.avif', title: 'Cruise Adventure' },
+    { id: 16, category: 'Activities', url: '/about-page/adventure.jpg', title: 'Snorkeling' },
+    { id: 17, category: 'Activities', url: '/travel-packages/african-package/african-safari-gallery-2.webp', title: 'Hiking Trail' },
+    { id: 18, category: 'Activities', url: '/travel-packages/african-package/african-safari-adventure.jpg', title: 'Safari Tour' },
+    { id: 19, category: 'Activities', url: '/travel-packages/african-package/african-safari-gallery-1.jpg', title: 'Wildlife Viewing' },
+    { id: 20, category: 'Activities', url: '/travel-packages/african-package/african-safari-gallery-3.avif', title: 'Water Sports' },
     
     // Nature
-    { id: 21, category: 'Nature', url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80', title: 'Mountain Vista' },
-    { id: 22, category: 'Nature', url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80', title: 'Tropical Beach' },
-    { id: 23, category: 'Nature', url: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1200&q=80', title: 'Forest Trail' },
-    { id: 24, category: 'Nature', url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80', title: 'Desert Landscape' },
-    { id: 25, category: 'Nature', url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80', title: 'Ocean View' },
-    { id: 26, category: 'Nature', url: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1200&q=80', title: 'Sunset Paradise' },
+    { id: 21, category: 'Nature', url: '/travel-packages/canadian-rockies/canadian-rockies.jpg', title: 'Mountain Vista' },
+    { id: 22, category: 'Nature', url: '/discover-paradise.avif', title: 'Tropical Beach' },
+    { id: 23, category: 'Nature', url: '/destinations-page/europe/scenic-landscapes.jpg', title: 'Forest Trail' },
+    { id: 24, category: 'Nature', url: '/popular-destinations/middle-east.jpg', title: 'Desert Landscape' },
+    { id: 25, category: 'Nature', url: '/travel-packages/australia-package/australian-outback-adventure.jpg', title: 'Ocean View' },
+    { id: 26, category: 'Nature', url: '/luxury-travel-experiences.avif', title: 'Sunset Paradise' },
     
     // Culture
-    { id: 27, category: 'Culture', url: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&q=80', title: 'Historic Architecture' },
-    { id: 28, category: 'Culture', url: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200&q=80', title: 'Local Traditions' },
-    { id: 29, category: 'Culture', url: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1200&q=80', title: 'Temple Visit' },
-    { id: 30, category: 'Culture', url: 'https://images.unsplash.com/photo-1526137844794-45f1041f397a?w=1200&q=80', title: 'Cultural Festival' },
-    { id: 31, category: 'Culture', url: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&q=80', title: 'Art & Heritage' },
-    { id: 32, category: 'Culture', url: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200&q=80', title: 'Local Markets' }
+    { id: 27, category: 'Culture', url: '/destinations-page/europe/historical-landmarks.webp', title: 'Historic Architecture' },
+    { id: 28, category: 'Culture', url: '/destinations-page/asia/rich-traditions.jpg', title: 'Local Traditions' },
+    { id: 29, category: 'Culture', url: '/destinations-page/asia/ancient-temples.jpeg', title: 'Temple Visit' },
+    { id: 30, category: 'Culture', url: '/destinations-page/europe/art-and-culture.jpg', title: 'Cultural Festival' },
+    { id: 31, category: 'Culture', url: '/destinations-page/europe/culinary-excellence.jpg', title: 'Art & Heritage' },
+    { id: 32, category: 'Culture', url: '/destinations-page/asia/exotic-cuisine.webp', title: 'Local Markets' }
   ]
 
   const openLightbox = (image) => {
@@ -75,7 +80,7 @@ const Gallery = () => {
       <section className="gallery-hero">
         <div className="hero-background">
           <img 
-            src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1600&q=80" 
+            src="/gallery-page/gallery-banner.jpg" 
             alt="Gallery" 
             className="hero-image"
           />
@@ -83,10 +88,10 @@ const Gallery = () => {
         </div>
         <div className="container">
           <div className="hero-content">
-            <p className="hero-subtitle">Visual Journey</p>
-            <h1 className="hero-title">Our Gallery</h1>
+            <p className="hero-subtitle">{translations.visualJourney}</p>
+            <h1 className="hero-title">{translations.ourGallery}</h1>
             <p className="hero-description">
-              Explore stunning destinations, luxurious accommodations, and unforgettable experiences through our curated collection of travel moments.
+              {translations.heroDescription}
             </p>
           </div>
         </div>

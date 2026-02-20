@@ -43,6 +43,10 @@
   display: block;
 }
 
+.flights-hero-image {
+  object-position: center bottom;
+}
+
 .hero-overlay {
   position: absolute;
   top: 0;

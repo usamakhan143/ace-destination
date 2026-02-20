@@ -1,0 +1,204 @@
+.language-selector {
+  position: relative;
+  display: inline-block;
+  z-index: 1000;
+}
+
+/* Desktop Top Bar */
+.language-selector-desktop {
+  margin-left: auto;
+}
+
+/* Mobile Header */
+.language-selector-mobile {
+  margin-left: auto;
+  margin-right: 1rem;
+}
+
+.language-selector-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  background: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
+  color: var(--black);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.language-selector-button:hover {
+  background: rgba(212, 175, 55, 0.1);
+  border-color: var(--gold);
+  color: var(--black);
+}
+
+.language-selector-button .language-flag {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.language-selector-button .language-code {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.language-selector-button i {
+  font-size: 0.7rem;
+  transition: transform 0.3s ease;
+  color: var(--gray);
+}
+
+.language-dropdown {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 50%;
+  transform: translateX(50%);
+  background: var(--white);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  min-width: 220px;
+  width: max-content;
+  max-height: 400px;
+  overflow-y: auto;
+  z-index: 10000;
+  padding: 0.5rem 0;
+}
+
+.language-option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: var(--black);
+  font-size: 0.9rem;
+}
+
+.language-option:hover {
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.language-option.active {
+  background: rgba(212, 175, 55, 0.15);
+  font-weight: 600;
+}
+
+.language-option .language-flag {
+  font-size: 1.2rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.language-option .language-name {
+  flex: 1;
+  font-weight: 500;
+}
+
+.language-option .language-native {
+  color: var(--gray);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+/* Mobile Styles - Compact */
+@media (max-width: 968px) {
+  .language-selector {
+    position: relative;
+  }
+
+  .language-selector-mobile {
+    margin-left: auto;
+    margin-right: 1rem;
+  }
+
+  .language-selector-button {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .language-dropdown {
+    right: 50% !important;
+    left: auto !important;
+    transform: translateX(50%) !important;
+    min-width: 160px;
+    max-width: min(180px, calc(100vw - 2rem)) !important;
+    width: max-content;
+    max-height: 300px;
+    padding: 0.25rem 0;
+  }
+
+  .language-option {
+    padding: 0.5rem 0.75rem;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  .language-option .language-flag {
+    font-size: 1rem;
+  }
+
+  .language-option .language-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.85rem;
+  }
+
+  .language-option .language-native {
+    display: none; /* Hide native name on mobile for compactness */
+  }
+}
+
+/* Top Bar Styles */
+.top-bar .language-selector-button {
+  border-color: rgba(0, 0, 0, 0.15);
+  background: transparent;
+}
+
+.top-bar .language-selector-button:hover {
+  background: rgba(212, 175, 55, 0.1);
+}
+
+/* Main Header Styles (Mobile) */
+.main-header .language-selector-button {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+}
+
+.main-header .language-selector-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: var(--gold);
+}
+
+.main-header .language-dropdown {
+  background: var(--black);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.main-header .language-option {
+  color: var(--white);
+}
+
+.main-header .language-option:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.main-header .language-option.active {
+  background: rgba(212, 175, 55, 0.2);
+}
+
+.main-header .language-option .language-native {
+  color: rgba(255, 255, 255, 0.7);
+}
+

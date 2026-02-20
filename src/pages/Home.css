@@ -508,6 +508,11 @@
   max-width: 700px;
   margin-left: auto;
   margin-right: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .packages-subtitle {
@@ -525,6 +530,9 @@
   margin-bottom: 1.5rem;
   color: var(--black);
   letter-spacing: -1px;
+  text-align: center;
+  width: 100%;
+  display: block;
 }
 
 .packages-intro {
@@ -568,13 +576,15 @@
   display: flex;
   flex-direction: column;
   transition: none !important;
-  overflow: hidden;
+  overflow: visible;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   border: 1px solid rgba(0, 0, 0, 0.08);
   text-decoration: none;
   color: inherit;
   cursor: pointer;
+  height: 100%;
+  box-sizing: border-box;
 }
 
 .package-card:hover {
@@ -612,6 +622,8 @@
   gap: 0;
   width: 100%;
   text-align: left;
+  overflow: visible;
+  min-height: 0;
 }
 
 /* Package Meta Section */
@@ -696,19 +708,35 @@
 .package-footer {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 1.5rem;
+  align-items: flex-start;
+  gap: 1rem;
   padding: 1.5rem;
   border-top: 1px solid rgba(0, 0, 0, 0.08);
   width: 100%;
+  box-sizing: border-box;
+  min-height: fit-content;
+  overflow: visible;
 }
 
 .package-price-section {
   display: flex;
   flex-direction: row;
   align-items: baseline;
-  gap: 0.5rem;
+  gap: 0.4rem;
   flex: 1;
+  min-width: 0;
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+.package-price-from {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .package-price-value {
@@ -717,16 +745,20 @@
   color: var(--black);
   line-height: 1;
   letter-spacing: -0.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .package-price-type {
   font-size: 0.75rem;
   color: var(--gray);
   font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .package-cta-button {
-  padding: 0.85rem 1.75rem;
+  padding: 0.85rem 1.5rem;
   background: var(--black);
   color: var(--white);
   text-decoration: none;
@@ -741,6 +773,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  min-width: fit-content;
 }
 
 .carousel-arrow {
@@ -791,6 +825,11 @@
   max-width: 700px;
   margin-left: auto;
   margin-right: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .features-subtitle {
@@ -808,6 +847,9 @@
   margin-bottom: 1.5rem;
   color: var(--black);
   letter-spacing: -1px;
+  text-align: center;
+  width: 100%;
+  display: block;
 }
 
 .title-divider {
@@ -932,6 +974,11 @@
   max-width: 700px;
   margin-left: auto;
   margin-right: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .destinations-subtitle {
@@ -949,6 +996,9 @@
   margin-bottom: 1.5rem;
   color: var(--black);
   letter-spacing: -1px;
+  text-align: center;
+  width: 100%;
+  display: block;
 }
 
 .destinations-rows {
@@ -1078,6 +1128,11 @@
   margin-right: auto;
   position: relative;
   z-index: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .services-subtitle {
@@ -1095,6 +1150,9 @@
   margin-bottom: 1.5rem;
   color: var(--white);
   letter-spacing: -1px;
+  text-align: center;
+  width: 100%;
+  display: block;
 }
 
 .services-intro {
@@ -1499,6 +1557,57 @@
   color: var(--black);
 }
 
+/* Trustpilot Section */
+.trustpilot-section {
+  padding: 4rem 0;
+  background: var(--white);
+}
+
+.trustpilot-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Mobile Trustpilot Section */
+.trustpilot-mobile-section {
+  display: none;
+  padding: 3rem 0;
+  background: var(--white);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.trustpilot-mobile-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.trustpilot-mobile-wrapper h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--black);
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.trustpilot-mobile-wrapper .trustpilot-widget {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 968px) {
+  .trustpilot-mobile-section {
+    display: block;
+  }
+}
+
 @media (max-width: 968px) {
   .container {
     padding: 0 2rem;
@@ -1618,6 +1727,9 @@
 
   .packages-carousel-header .section-title {
     font-size: 2rem;
+    text-align: center;
+    width: 100%;
+    display: block;
   }
 
   .package-card {
@@ -1760,10 +1872,16 @@
 
   .packages-carousel-header .section-title {
     font-size: 1.8rem;
+    text-align: center;
+    width: 100%;
+    display: block;
   }
 
   .services-header .section-title {
     font-size: 2rem;
+    text-align: center;
+    width: 100%;
+    display: block;
   }
 
   .about-text .section-title {
@@ -1813,11 +1931,19 @@
   }
 
   .packages-carousel-track {
-    gap: 1rem;
+    gap: 0;
   }
 
   .package-card {
-    flex: 0 0 100%;
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .packages-carousel-container {
+    overflow: hidden;
   }
 
   .carousel-arrow {
@@ -1918,6 +2044,21 @@
 }
 
 @media (max-width: 768px) {
+  .packages-carousel-track {
+    gap: 0;
+  }
+
+  .package-card {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    width: 100%;
+    margin: 0;
+  }
+
+  .packages-carousel-container {
+    overflow: hidden;
+  }
+
   .hero-slider {
     height: 70vh;
     min-height: 450px;
@@ -2091,6 +2232,9 @@
 
   .features-header .section-title {
     font-size: 1.5rem;
+    text-align: center;
+    width: 100%;
+    display: block;
   }
 
   .features-grid {
@@ -2336,6 +2480,9 @@
 
   .features-header .section-title {
     font-size: 1.4rem;
+    text-align: center;
+    width: 100%;
+    display: block;
   }
 
   .feature-card {
@@ -2367,6 +2514,9 @@
 
   .packages-carousel-header .section-title {
     font-size: 1.75rem;
+    text-align: center;
+    width: 100%;
+    display: block;
   }
 
   .package-card {
@@ -2421,6 +2571,9 @@
 
   .services-header .section-title {
     font-size: 1.75rem;
+    text-align: center;
+    width: 100%;
+    display: block;
   }
 
   .service-card-content {
@@ -2445,6 +2598,9 @@
 
   .destinations-header .section-title {
     font-size: 1.75rem;
+    text-align: center;
+    width: 100%;
+    display: block;
   }
 
   .destination-content h3 {

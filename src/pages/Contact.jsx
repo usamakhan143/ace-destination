@@ -2,9 +2,15 @@ import { useState } from 'react'
 import axios from 'axios'
 import { collection, addDoc } from 'firebase/firestore'
 import { db } from '../config/firebase'
+import { EMAIL_CONFIG } from '../config/emailConfig'
+import { useLanguage } from '../context/LanguageContext'
+import { contactTranslations } from '../translations/contact'
 import './Contact.css'
 
 const Contact = () => {
+  const { currentLanguage } = useLanguage()
+  const translations = contactTranslations[currentLanguage] || contactTranslations.en
+  
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -28,17 +34,22 @@ const Contact = () => {
     setSubmitStatus(null)
 
     try {
-      // Save to Firebase
-      await addDoc(collection(db, 'contacts'), {
-        ...formData,
-        timestamp: new Date(),
-        status: 'new'
-      })
+      // Save to Firebase (optional - form will still work if this fails)
+      try {
+        await addDoc(collection(db, 'contacts'), {
+          ...formData,
+          timestamp: new Date(),
+          status: 'new'
+        })
+      } catch (firebaseError) {
+        // Log Firebase error but continue with email sending
+        console.warn('Firebase save failed (this is optional):', firebaseError)
+      }
 
       // Send email via PHP API
       await axios.post('/api/send-email.php', {
-        to: 'info@acedestinations.com',
-        subject: `Contact Form: ${formData.subject || 'General Inquiry'}`,
+        to: EMAIL_CONFIG.CONTACT_EMAIL,
+        subject: EMAIL_CONFIG.SUBJECTS.CONTACT,
         message: `
           Name: ${formData.name}
           Email: ${formData.email}
@@ -70,7 +81,7 @@ const Contact = () => {
       <section className="contact-hero">
         <div className="hero-background">
           <img 
-            src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1600&q=80" 
+            src="/contact-us-page.jpeg" 
             alt="Contact Us" 
             className="hero-image"
           />
@@ -78,10 +89,10 @@ const Contact = () => {
         </div>
         <div className="container">
           <div className="hero-content">
-            <p className="hero-subtitle">Get in Touch</p>
-            <h1 className="hero-title">Contact Us</h1>
+            <p className="hero-subtitle">{translations.getInTouch}</p>
+            <h1 className="hero-title">{translations.contactUs}</h1>
             <p className="hero-description">
-              We're here to help you plan your perfect journey. Reach out to us anytime.
+              {translations.heroDescription}
             </p>
           </div>
         </div>
@@ -97,9 +108,9 @@ const Contact = () => {
                 <div className="contact-item-compact">
                   <i className="fas fa-envelope"></i>
                   <div className="contact-item-content">
-                    <span className="contact-label">Email</span>
-                    <a href="mailto:info@ace-destinations.com" className="contact-value">
-                      info@ace-destinations.com
+                    <span className="contact-label">{translations.email}</span>
+                    <a href={`mailto:${EMAIL_CONFIG.DISPLAY_EMAIL}`} className="contact-value">
+                      {EMAIL_CONFIG.DISPLAY_EMAIL}
                     </a>
                   </div>
                 </div>
@@ -107,7 +118,7 @@ const Contact = () => {
                 <div className="contact-item-compact">
                   <i className="fas fa-phone"></i>
                   <div className="contact-item-content">
-                    <span className="contact-label">Phone</span>
+                    <span className="contact-label">{translations.phone}</span>
                     <a href="tel:+447377675506" className="contact-value">
                       +44 7377675506
                     </a>
@@ -117,7 +128,7 @@ const Contact = () => {
                 <div className="contact-item-compact">
                   <i className="fas fa-map-marker-alt"></i>
                   <div className="contact-item-content">
-                    <span className="contact-label">Address</span>
+                    <span className="contact-label">{translations.address}</span>
                     <address className="contact-value">
                       124 City Road, EC1V 2NX<br />
                       London, United Kingdom
@@ -127,25 +138,25 @@ const Contact = () => {
               </div>
 
               <div className="contact-info-card">
-                <h4 className="info-card-title">Business Hours</h4>
+                <h4 className="info-card-title">{translations.businessHours}</h4>
                 <div className="hours-compact">
                   <div className="hours-row">
-                    <span className="hours-day">Monday - Friday</span>
-                    <span className="hours-time">9:00 AM - 6:00 PM</span>
+                    <span className="hours-day">{translations.mondayFriday}</span>
+                    <span className="hours-time">{translations.hours1}</span>
                   </div>
                   <div className="hours-row">
-                    <span className="hours-day">Saturday</span>
-                    <span className="hours-time">10:00 AM - 4:00 PM</span>
+                    <span className="hours-day">{translations.saturday}</span>
+                    <span className="hours-time">{translations.hours2}</span>
                   </div>
                   <div className="hours-row">
-                    <span className="hours-day">Sunday</span>
-                    <span className="hours-time">Closed</span>
+                    <span className="hours-day">{translations.sunday}</span>
+                    <span className="hours-time">{translations.closed}</span>
                   </div>
                 </div>
               </div>
 
               <div className="contact-info-card">
-                <h4 className="info-card-title">Follow Us</h4>
+                <h4 className="info-card-title">{translations.followUs}</h4>
                 <div className="social-links-compact">
                   <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="social-link-compact">
                     <i className="fab fa-facebook-f"></i>
@@ -153,14 +164,11 @@ const Contact = () => {
                   <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="social-link-compact">
                     <i className="fab fa-instagram"></i>
                   </a>
-                  <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="social-link-compact">
-                    <i className="fab fa-twitter"></i>
+                  <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" className="social-link-compact">
+                    <i className="fab fa-tiktok"></i>
                   </a>
                   <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="social-link-compact">
                     <i className="fab fa-linkedin-in"></i>
-                  </a>
-                  <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="social-link-compact">
-                    <i className="fab fa-youtube"></i>
                   </a>
                 </div>
               </div>
@@ -168,14 +176,14 @@ const Contact = () => {
 
             {/* Right Column - Contact Form */}
             <div className="contact-form-section">
-              <h2 className="form-title">Send Us a Message</h2>
+              <h2 className="form-title">{translations.sendUsMessage}</h2>
               <p className="form-intro">
-                Fill out the form below and we'll get back to you as soon as possible.
+                {translations.formIntro}
               </p>
 
               <form className="contact-form" onSubmit={handleSubmit}>
                 <div className="form-group">
-                  <label htmlFor="name">Full Name *</label>
+                  <label htmlFor="name">{translations.fullNameRequired}</label>
                   <input
                     type="text"
                     id="name"
@@ -183,12 +191,12 @@ const Contact = () => {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    placeholder="Enter your full name"
+                    placeholder={translations.enterFullName}
                   />
                 </div>
 
                 <div className="form-group">
-                  <label htmlFor="email">Email Address *</label>
+                  <label htmlFor="email">{translations.emailAddressRequired}</label>
                   <input
                     type="email"
                     id="email"
@@ -196,36 +204,36 @@ const Contact = () => {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    placeholder="Enter your email address"
+                    placeholder={translations.enterEmailAddress}
                   />
                 </div>
 
                 <div className="form-group">
-                  <label htmlFor="phone">Phone Number</label>
+                  <label htmlFor="phone">{translations.phoneNumber}</label>
                   <input
                     type="tel"
                     id="phone"
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
-                    placeholder="Enter your phone number"
+                    placeholder={translations.enterPhoneNumber}
                   />
                 </div>
 
                 <div className="form-group">
-                  <label htmlFor="subject">Subject</label>
+                  <label htmlFor="subject">{translations.subject}</label>
                   <input
                     type="text"
                     id="subject"
                     name="subject"
                     value={formData.subject}
                     onChange={handleChange}
-                    placeholder="What is this regarding?"
+                    placeholder={translations.whatIsThisRegarding}
                   />
                 </div>
 
                 <div className="form-group">
-                  <label htmlFor="message">Message *</label>
+                  <label htmlFor="message">{translations.messageRequired}</label>
                   <textarea
                     id="message"
                     name="message"
@@ -233,21 +241,21 @@ const Contact = () => {
                     onChange={handleChange}
                     required
                     rows="6"
-                    placeholder="Tell us how we can help you..."
+                    placeholder={translations.tellUsHowWeCanHelp}
                   ></textarea>
                 </div>
 
                 {submitStatus === 'success' && (
                   <div className="form-message success">
                     <i className="fas fa-check-circle"></i>
-                    Thank you! We've received your message and will get back to you within 24 hours.
+                    {translations.successMessage}
                   </div>
                 )}
 
                 {submitStatus === 'error' && (
                   <div className="form-message error">
                     <i className="fas fa-exclamation-circle"></i>
-                    There was an error sending your message. Please try again or contact us directly.
+                    {translations.errorMessage}
                   </div>
                 )}
 
@@ -255,11 +263,11 @@ const Contact = () => {
                   {isSubmitting ? (
                     <>
                       <i className="fas fa-spinner fa-spin"></i>
-                      Sending...
+                      {translations.sending}
                     </>
                   ) : (
                     <>
-                      <span>Send Message</span>
+                      <span>{translations.sendMessage}</span>
                       <i className="fas fa-arrow-right"></i>
                     </>
                   )}

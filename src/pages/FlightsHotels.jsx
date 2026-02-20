@@ -1,8 +1,13 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { useLanguage } from '../context/LanguageContext'
+import { flightsHotelsTranslations } from '../translations/flightsHotels'
 import './FlightsHotels.css'
 
 const FlightsHotels = () => {
+  const { currentLanguage } = useLanguage()
+  const translations = flightsHotelsTranslations[currentLanguage] || flightsHotelsTranslations.en
+  
   useEffect(() => {
     // Handle hash navigation on mount and when hash changes
     const handleHashNavigation = () => {
@@ -37,90 +42,90 @@ const FlightsHotels = () => {
   const services = [
     {
       id: 'flight-booking',
-      title: 'Flight Booking',
-      subtitle: 'Expert Flight Assistance',
-      description: 'Our expert team helps you find the best flights at competitive prices. We work with major airlines and travel partners to secure the most convenient routes and schedules for your journey.',
+      title: translations.flightBooking,
+      subtitle: translations.expertFlightAssistance,
+      description: translations.flightBookingDesc,
       features: [
-        'Best price guarantee',
-        'Flexible booking options',
-        '24/7 flight support',
-        'Multi-city itineraries',
-        'Seat selection assistance'
+        translations.bestPriceGuarantee,
+        translations.flexibleBookingOptions,
+        translations.flightSupport247,
+        translations.multiCityItineraries,
+        translations.seatSelectionAssistance
       ],
-      image: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1600&q=80',
+      image: '/flight-booking.jpg',
       icon: 'fas fa-plane'
     },
     {
       id: 'hotel-reservations',
-      title: 'Hotel Reservations',
-      subtitle: 'Handpicked Accommodations',
-      description: 'We handpick accommodations that match your preferences and budget. From luxury resorts to boutique hotels, we ensure you stay in comfort and style.',
+      title: translations.hotelReservations,
+      subtitle: translations.handpickedAccommodations,
+      description: translations.hotelReservationsDesc,
       features: [
-        'Curated hotel selection',
-        'Best location guarantee',
-        'Special rates & deals',
-        'Room upgrade options',
-        'Cancellation flexibility'
+        translations.curatedHotelSelection,
+        translations.bestLocationGuarantee,
+        translations.specialRatesDeals,
+        translations.roomUpgradeOptions,
+        translations.cancellationFlexibility
       ],
-      image: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=1600&q=80',
+      image: '/hotel-reservation.jpg',
       icon: 'fas fa-hotel'
     },
     {
       id: 'airport-transfers',
-      title: 'Airport Transfers',
-      subtitle: 'Seamless Transportation',
-      description: 'Start and end your journey stress-free with our reliable airport transfer services. We arrange comfortable transportation to and from airports worldwide.',
+      title: translations.airportTransfers,
+      subtitle: translations.seamlessTransportation,
+      description: translations.airportTransfersDesc,
       features: [
-        'Private and shared options',
-        'Meet and greet service',
-        'Real-time flight monitoring',
-        'Luggage assistance',
-        'Multiple vehicle options'
+        translations.privateAndSharedOptions,
+        translations.meetAndGreetService,
+        translations.realTimeFlightMonitoring,
+        translations.luggageAssistance,
+        translations.multipleVehicleOptions
       ],
-      image: 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1600&q=80',
+      image: '/airport-transfer.webp',
       icon: 'fas fa-car'
     },
     {
       id: 'custom-itinerary',
-      title: 'Custom Itinerary Planning',
-      subtitle: 'Personalized Travel Plans',
-      description: 'Let us create a personalized travel plan tailored to your interests, budget, and schedule. Our travel experts design unique experiences just for you.',
+      title: translations.customItineraryPlanning,
+      subtitle: translations.personalisedTravelPlans,
+      description: translations.customItineraryDesc,
       features: [
-        'Personalized recommendations',
-        'Activity and experience bookings',
-        'Restaurant reservations',
-        'Local guide arrangements',
-        'Flexible scheduling'
+        translations.personalisedRecommendations,
+        translations.activityAndExperienceBookings,
+        translations.restaurantReservations,
+        translations.localGuideArrangements,
+        translations.flexibleScheduling
       ],
-      image: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1600&q=80',
+      image: '/custom-planner.jpg',
       icon: 'fas fa-route'
     },
     {
       id: 'travel-insurance',
-      title: 'Travel Insurance',
-      subtitle: 'Comprehensive Protection',
-      description: 'Protect your investment and travel with peace of mind. Our comprehensive travel insurance plans cover medical emergencies, trip cancellations, and lost luggage.',
+      title: translations.travelInsurance,
+      subtitle: translations.comprehensiveProtection,
+      description: translations.travelInsuranceDesc,
       features: [
-        'Medical emergency coverage',
-        'Trip cancellation protection',
-        'Lost luggage coverage',
-        'Travel delay coverage',
-        '24/7 emergency assistance'
+        translations.medicalEmergencyCoverage,
+        translations.tripCancellationProtection,
+        translations.lostLuggageCoverage,
+        translations.travelDelayCoverage,
+        translations.emergencyAssistance247
       ],
-      image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1600&q=80',
+      image: '/travel-insurance.jpg',
       icon: 'fas fa-shield-alt'
     },
     {
       id: 'visa-assistance',
-      title: 'Visa Assistance',
-      subtitle: 'Simplified Visa Processing',
-      description: 'Navigate the complex world of visa requirements with ease. Our visa assistance service helps you understand requirements and prepare documentation.',
+      title: translations.visaAssistance,
+      subtitle: translations.simplifiedVisaProcessing,
+      description: translations.visaAssistanceDesc,
       features: [
-        'Visa requirement assessment',
-        'Document preparation',
-        'Application assistance',
-        'Expedited processing',
-        'Multi-country coordination'
+        translations.visaRequirementAssessment,
+        translations.documentPreparation,
+        translations.applicationAssistance,
+        translations.expeditedProcessing,
+        translations.multiCountryCoordination
       ],
       image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1600&q=80',
       icon: 'fas fa-passport'
@@ -132,16 +137,15 @@ const FlightsHotels = () => {
       {/* Hero Section */}
       <section className="services-hero">
         <div className="hero-background">
-          <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1600&q=80" alt="Services" className="hero-image" />
+          <img src="/flights-hotels/complete-travel-agency-solutions.jpg" alt="Services" className="hero-image flights-hero-image" />
           <div className="hero-overlay"></div>
         </div>
         <div className="container">
           <div className="hero-content">
-            <p className="hero-subtitle">Our Services</p>
-            <h1 className="hero-title">Complete Travel Solutions</h1>
+            <p className="hero-subtitle">{translations.ourServices}</p>
+            <h1 className="hero-title">{translations.completeTravelSolutions}</h1>
             <p className="hero-description">
-              From booking flights and hotels to arranging transfers and creating custom itineraries, 
-              we handle every aspect of your journey with expertise and care.
+              {translations.heroDescription}
             </p>
           </div>
         </div>
@@ -176,7 +180,7 @@ const FlightsHotels = () => {
                 </div>
                 <div className="service-cta">
                   <Link to="/get-quote" className="btn btn-primary">
-                    <span>Get a Quote</span>
+                    <span>{translations.getAQuote}</span>
                     <i className="fas fa-arrow-right"></i>
                   </Link>
                 </div>
@@ -190,10 +194,10 @@ const FlightsHotels = () => {
       <section className="services-cta-section">
         <div className="container">
           <div className="cta-content">
-            <h2>Ready to Plan Your Perfect Trip?</h2>
-            <p>Contact our travel experts today and let us create an unforgettable journey tailored just for you</p>
+            <h2>{translations.readyToPlan}</h2>
+            <p>{translations.readyToPlanDesc}</p>
             <Link to="/get-quote" className="btn btn-primary btn-large">
-              <span>Get Your Custom Quote</span>
+              <span>{translations.getYourCustomQuote}</span>
               <i className="fas fa-arrow-right"></i>
             </Link>
           </div>

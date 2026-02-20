@@ -1,13 +1,19 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { packagesData } from '../data/packagesData'
+import { useLanguage } from '../context/LanguageContext'
+import { homeTranslations } from '../translations/home'
 import './Home.css'
 
 const Home = () => {
+  const { currentLanguage, t } = useLanguage()
   const [currentSlide, setCurrentSlide] = useState(0)
   const [packagesCurrentIndex, setPackagesCurrentIndex] = useState(0)
   const [cardsPerView, setCardsPerView] = useState(4)
   const packagesCarouselRef = useRef(null)
+  
+  // Get translations
+  const translations = homeTranslations[currentLanguage] || homeTranslations.en
 
   // Use first 8 packages from shared data
   const featuredPackages = packagesData.slice(0, 8).map(pkg => ({
@@ -161,7 +167,8 @@ const Home = () => {
   useEffect(() => {
     const updateCardsPerView = () => {
       const width = window.innerWidth
-      const newCardsPerView = width <= 480 ? 1 : width <= 768 ? 2 : 4
+      // Mobile: 1 card, Tablet: 2 cards, Desktop: 4 cards
+      const newCardsPerView = width <= 768 ? 1 : width <= 968 ? 2 : 4
       
       if (newCardsPerView !== cardsPerView) {
         setCardsPerView(newCardsPerView)
@@ -212,38 +219,29 @@ const Home = () => {
   const slides = [
     {
       type: 'image',
-      src: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1920&q=80',
-      title: 'Discover Paradise',
-      subtitle: 'Your Journey, Our Expertise',
-      description: 'Experience the world\'s most beautiful destinations with luxury travel packages tailored just for you.',
-      buttonText: 'Explore Packages',
+      src: '/main-slider/hero-main.jpg',
+      title: translations.discoverParadise,
+      subtitle: translations.yourJourneyOurExpertise,
+      description: translations.discoverParadiseDesc,
+      buttonText: translations.explorePackages,
       buttonLink: '/travel-packages'
     },
     {
       type: 'image',
-      src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920&q=80',
-      title: 'Luxury Travel Experiences',
-      subtitle: 'Premium Destinations',
-      description: 'From romantic getaways to family adventures, we craft unforgettable journeys that exceed expectations.',
-      buttonText: 'View Destinations',
+      src: '/main-slider/hero2.jpg',
+      title: translations.luxuryTravelExperiences,
+      subtitle: translations.premiumDestinations,
+      description: translations.luxuryTravelDesc,
+      buttonText: translations.viewDestinations,
       buttonLink: '/destinations'
     },
     {
       type: 'image',
-      src: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1920&q=80',
-      title: 'Adventure Awaits',
-      subtitle: 'Explore the World',
-      description: 'Join thousands of satisfied travelers who have discovered their dream destinations with ACE Destinations.',
-      buttonText: 'Get a Quote',
-      buttonLink: '/get-quote'
-    },
-    {
-      type: 'video',
-      src: 'https://videos.pexels.com/video-files/3045163/3045163-hd_1920_1080_30fps.mp4',
-      title: 'Your Dream Vacation',
-      subtitle: 'Start Planning Today',
-      description: 'Let our expert travel consultants create the perfect itinerary for your next adventure.',
-      buttonText: 'Contact Us',
+      src: '/main-slider/hero3.jpg',
+      title: translations.adventureAwaits,
+      subtitle: translations.exploreTheWorld,
+      description: translations.adventureDesc,
+      buttonText: translations.getAQuote,
       buttonLink: '/get-quote'
     }
   ]
@@ -255,6 +253,31 @@ const Home = () => {
 
     return () => clearInterval(timer)
   }, [slides.length])
+
+  // Initialize Trustpilot widget for mobile when component mounts
+  useEffect(() => {
+    const initTrustpilot = () => {
+      if (window.Trustpilot && window.Trustpilot.loadFromElement) {
+        const widgetElement = document.querySelector('.trustpilot-mobile')
+        if (widgetElement) {
+          window.Trustpilot.loadFromElement(widgetElement, true)
+        }
+      }
+    }
+
+    // Try multiple times as script loads asynchronously
+    initTrustpilot()
+    const timeout1 = setTimeout(initTrustpilot, 500)
+    const timeout2 = setTimeout(initTrustpilot, 1500)
+    const timeout3 = setTimeout(initTrustpilot, 3000)
+
+    return () => {
+      clearTimeout(timeout1)
+      clearTimeout(timeout2)
+      clearTimeout(timeout3)
+    }
+  }, [])
+
 
   const goToSlide = (index) => {
     setCurrentSlide(index)
@@ -302,7 +325,7 @@ const Home = () => {
                     <div className="slide-content-left">
                       <div className="slide-badge">
                         <i className="fas fa-star"></i>
-                        <span>Premium Travel</span>
+                        <span>{translations.premiumTravel}</span>
                       </div>
                       <p className="slide-subtitle">{slide.subtitle}</p>
                       <h1 className="slide-title">{slide.title}</h1>
@@ -314,7 +337,7 @@ const Home = () => {
                           <i className="fas fa-arrow-right"></i>
                         </Link>
                         <Link to="/about" className="btn-link">
-                          <span>Learn More</span>
+                          <span>{translations.learnMore}</span>
                           <i className="fas fa-chevron-right"></i>
                         </Link>
                       </div>
@@ -326,8 +349,8 @@ const Home = () => {
                             <i className="fas fa-shield-alt"></i>
                           </div>
                           <div className="feature-content">
-                            <h4>Secure Booking</h4>
-                            <p>100% Protected Transactions</p>
+                            <h4>{translations.secureBooking}</h4>
+                            <p>{translations.secureBookingDesc}</p>
                           </div>
                         </div>
                         <div className="feature-item">
@@ -335,8 +358,8 @@ const Home = () => {
                             <i className="fas fa-headset"></i>
                           </div>
                           <div className="feature-content">
-                            <h4>24/7 Support</h4>
-                            <p>Always Here to Help</p>
+                            <h4>{translations.support247}</h4>
+                            <p>{translations.support247Desc}</p>
                           </div>
                         </div>
                         <div className="feature-item">
@@ -344,8 +367,8 @@ const Home = () => {
                             <i className="fas fa-award"></i>
                           </div>
                           <div className="feature-content">
-                            <h4>Best Price</h4>
-                            <p>Guaranteed Best Rates</p>
+                            <h4>{translations.bestPrice}</h4>
+                            <p>{translations.bestPriceDesc}</p>
                           </div>
                         </div>
                       </div>
@@ -382,23 +405,23 @@ const Home = () => {
         <div className="container">
           <div className="about-content">
             <div className="about-text">
-              <p className="about-subtitle">About Us</p>
-              <h2 className="section-title">Your Trusted Travel Partner</h2>
+              <p className="about-subtitle">{translations.aboutUs}</p>
+              <h2 className="section-title">{translations.yourTrustedTravelPartner}</h2>
               <p className="about-description">
-                At ACE Destinations, we are passionate about creating extraordinary travel experiences that exceed expectations. With years of expertise in the travel industry, we specialize in crafting personalized journeys that reflect your unique style and preferences.
+                {translations.aboutDesc1}
               </p>
               <p className="about-description">
-                Our team of travel experts works tirelessly to ensure every detail of your trip is perfectly planned, from luxury accommodations to seamless transportation. We believe that travel should be effortless, memorable, and truly transformative.
+                {translations.aboutDesc2}
               </p>
               <p className="about-description">
-                Whether you're seeking a romantic getaway, a family adventure, or a solo exploration, we're here to turn your travel dreams into reality. Trust us to handle every aspect of your journey with the care and attention you deserve.
+                {translations.aboutDesc3}
               </p>
               <Link to="/about" className="btn btn-primary">
-                Learn More <i className="fas fa-arrow-right"></i>
+                {translations.learnMore} <i className="fas fa-arrow-right"></i>
               </Link>
             </div>
             <div className="about-image">
-              <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&q=80" alt="About ACE Destinations" />
+              <img src="/your-trusted-travel-partner.jpg" alt="About ACE Destinations" />
             </div>
           </div>
         </div>
@@ -407,64 +430,64 @@ const Home = () => {
       <section className="features">
         <div className="container">
           <div className="features-header">
-            <p className="features-subtitle">Why Choose Us</p>
-            <h2 className="section-title">ACE Destinations</h2>
+            <p className="features-subtitle">{translations.whyChooseUs}</p>
+            <h2 className="section-title">{translations.aceDestinations}</h2>
             <div className="title-divider"></div>
             <p className="features-intro">
-              Experience the difference of premium travel planning with our expert team
+              {translations.featuresIntro}
             </p>
           </div>
           <div className="features-grid">
             <div 
               className="feature-card"
-              style={{backgroundImage: 'url(https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&q=80)'}}
+              style={{backgroundImage: 'url(/expert-planning.webp)'}}
             >
               <div className="feature-overlay"></div>
               <div className="feature-content-wrapper">
                 <div className="feature-icon-wrapper">
                   <i className="fas fa-plane"></i>
                 </div>
-                <h3>Expert Planning</h3>
-                <p>Customized itineraries designed by travel experts who understand your unique preferences and create seamless journeys tailored to your dreams.</p>
+                <h3>{translations.expertPlanning}</h3>
+                <p>{translations.expertPlanningDesc}</p>
               </div>
             </div>
             <div 
               className="feature-card"
-              style={{backgroundImage: 'url(https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=800&q=80)'}}
+              style={{backgroundImage: 'url(/luxury-accommodations.webp)'}}
             >
               <div className="feature-overlay"></div>
               <div className="feature-content-wrapper">
                 <div className="feature-icon-wrapper">
                   <i className="fas fa-hotel"></i>
                 </div>
-                <h3>Luxury Accommodations</h3>
-                <p>Handpicked hotels and resorts for your comfort. We personally vet every property to ensure it meets our high standards for luxury and service.</p>
+                <h3>{translations.luxuryAccommodations}</h3>
+                <p>{translations.luxuryAccommodationsDesc}</p>
               </div>
             </div>
             <div 
               className="feature-card"
-              style={{backgroundImage: 'url(https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80)'}}
+              style={{backgroundImage: 'url(/global-reach.jpg)'}}
             >
               <div className="feature-overlay"></div>
               <div className="feature-content-wrapper">
                 <div className="feature-icon-wrapper">
                   <i className="fas fa-globe-americas"></i>
                 </div>
-                <h3>Global Reach</h3>
-                <p>Destinations across Europe, Asia, Africa, and more. Our extensive network allows us to craft experiences in over 50 countries worldwide.</p>
+                <h3>{translations.globalReach}</h3>
+                <p>{translations.globalReachDesc}</p>
               </div>
             </div>
             <div 
               className="feature-card"
-              style={{backgroundImage: 'url(https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80)'}}
+              style={{backgroundImage: 'url(/premium-service.webp)'}}
             >
               <div className="feature-overlay"></div>
               <div className="feature-content-wrapper">
                 <div className="feature-icon-wrapper">
                   <i className="fas fa-gem"></i>
                 </div>
-                <h3>Premium Service</h3>
-                <p>24/7 support throughout your journey. Our dedicated team is always available to assist you, ensuring peace of mind from booking to return.</p>
+                <h3>{translations.premiumService}</h3>
+                <p>{translations.premiumServiceDesc}</p>
               </div>
             </div>
           </div>
@@ -474,11 +497,11 @@ const Home = () => {
       <section className="packages-carousel-section">
         <div className="container">
           <div className="packages-carousel-header">
-            <p className="packages-subtitle">Travel Packages</p>
-            <h2 className="section-title">Featured Packages</h2>
+            <p className="packages-subtitle">{translations.travelPackages}</p>
+            <h2 className="section-title">{translations.featuredPackages}</h2>
             <div className="title-divider"></div>
             <p className="packages-intro">
-              Discover our handpicked travel packages designed for unforgettable experiences
+              {translations.packagesIntro}
             </p>
           </div>
           <div className="packages-carousel-wrapper">
@@ -513,11 +536,12 @@ const Home = () => {
                       <p className="package-description">{pkg.description}</p>
                       <div className="package-footer">
                         <div className="package-price-section">
+                          <span className="package-price-from">{translations.from}</span>
                           <span className="package-price-value">{pkg.price}</span>
                           <span className="package-price-type">{pkg.priceType}</span>
                         </div>
                         <div className="package-cta-button">
-                          View Details
+                          {translations.viewDetails}
                         </div>
                       </div>
                     </div>
@@ -531,7 +555,7 @@ const Home = () => {
           </div>
           <div className="packages-carousel-cta">
             <Link to="/travel-packages" className="btn btn-primary">
-              View All Packages <i className="fas fa-arrow-right"></i>
+              {translations.viewAllPackages} <i className="fas fa-arrow-right"></i>
             </Link>
           </div>
         </div>
@@ -540,126 +564,126 @@ const Home = () => {
       <section className="services-section">
         <div className="container">
           <div className="services-header">
-            <p className="services-subtitle">Our Services</p>
-            <h2 className="section-title">Complete Travel Solutions</h2>
+            <p className="services-subtitle">{translations.ourServices}</p>
+            <h2 className="section-title">{translations.completeTravelSolutions}</h2>
             <div className="title-divider"></div>
             <p className="services-intro">
-              From flight bookings to custom itineraries, we handle every aspect of your journey
+              {translations.servicesIntro}
             </p>
           </div>
           <div className="services-list">
             <div className="service-card">
               <div className="service-card-image">
-                <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1200&q=80" alt="Flight Booking" />
+                <img src="/flight-booking.jpg" alt="Flight Booking" />
                 <div className="service-card-overlay"></div>
               </div>
               <div className="service-card-content">
-                <h3>Flight Booking</h3>
-                <p>Find the best flights at competitive prices with our expert booking assistance and 24/7 support.</p>
+                <h3>{translations.flightBooking}</h3>
+                <p>{translations.flightBookingDesc}</p>
                 <div className="service-features">
                   <div className="service-feature">
                     <i className="fas fa-check"></i>
-                    <span>Best price guarantee</span>
+                    <span>{translations.bestPriceGuarantee}</span>
                   </div>
                   <div className="service-feature">
                     <i className="fas fa-check"></i>
-                    <span>Flexible booking options</span>
+                    <span>{translations.flexibleBookingOptions}</span>
                   </div>
                   <div className="service-feature">
                     <i className="fas fa-check"></i>
-                    <span>Multi-city itineraries</span>
+                    <span>{translations.multiCityItineraries}</span>
                   </div>
                 </div>
                 <Link to="/flights-hotels" className="service-view-btn">
-                  View Details <i className="fas fa-arrow-right"></i>
+                  {translations.viewDetails} <i className="fas fa-arrow-right"></i>
                 </Link>
               </div>
             </div>
             <div className="service-card">
               <div className="service-card-image">
-                <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=1200&q=80" alt="Hotel Reservations" />
+                <img src="/hotel-reservation.jpg" alt="Hotel Reservations" />
                 <div className="service-card-overlay"></div>
               </div>
               <div className="service-card-content">
-                <h3>Hotel Reservations</h3>
-                <p>Handpicked accommodations that match your preferences, from luxury resorts to boutique hotels.</p>
+                <h3>{translations.hotelReservations}</h3>
+                <p>{translations.hotelReservationsDesc}</p>
                 <div className="service-features">
                   <div className="service-feature">
                     <i className="fas fa-check"></i>
-                    <span>Curated selection</span>
+                    <span>{translations.curatedSelection}</span>
                   </div>
                   <div className="service-feature">
                     <i className="fas fa-check"></i>
-                    <span>Best location guarantee</span>
+                    <span>{translations.bestLocationGuarantee}</span>
                   </div>
                   <div className="service-feature">
                     <i className="fas fa-check"></i>
-                    <span>Special rates & deals</span>
+                    <span>{translations.specialRatesDeals}</span>
                   </div>
                 </div>
                 <Link to="/flights-hotels" className="service-view-btn">
-                  View Details <i className="fas fa-arrow-right"></i>
+                  {translations.viewDetails} <i className="fas fa-arrow-right"></i>
                 </Link>
               </div>
             </div>
             <div className="service-card">
               <div className="service-card-image">
-                <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1200&q=80" alt="Airport Transfers" />
+                <img src="/airport-transfer.webp" alt="Airport Transfers" />
                 <div className="service-card-overlay"></div>
               </div>
               <div className="service-card-content">
-                <h3>Airport Transfers</h3>
-                <p>Stress-free transportation to and from airports worldwide with meet and greet service.</p>
+                <h3>{translations.airportTransfers}</h3>
+                <p>{translations.airportTransfersDesc}</p>
                 <div className="service-features">
                   <div className="service-feature">
                     <i className="fas fa-check"></i>
-                    <span>Private transfers</span>
+                    <span>{translations.privateTransfers}</span>
                   </div>
                   <div className="service-feature">
                     <i className="fas fa-check"></i>
-                    <span>Flight monitoring</span>
+                    <span>{translations.flightMonitoring}</span>
                   </div>
                   <div className="service-feature">
                     <i className="fas fa-check"></i>
-                    <span>Luggage assistance</span>
+                    <span>{translations.luggageAssistance}</span>
                   </div>
                 </div>
                 <Link to="/flights-hotels" className="service-view-btn">
-                  View Details <i className="fas fa-arrow-right"></i>
+                  {translations.viewDetails} <i className="fas fa-arrow-right"></i>
                 </Link>
               </div>
             </div>
             <div className="service-card">
               <div className="service-card-image">
-                <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&q=80" alt="Custom Itinerary" />
+                <img src="/custom-planner.jpg" alt="Custom Itinerary" />
                 <div className="service-card-overlay"></div>
               </div>
               <div className="service-card-content">
-                <h3>Custom Itinerary</h3>
-                <p>Personalized travel plans tailored to your interests, budget, and schedule by our experts.</p>
+                <h3>{translations.customItinerary}</h3>
+                <p>{translations.customItineraryDesc}</p>
                 <div className="service-features">
                   <div className="service-feature">
                     <i className="fas fa-check"></i>
-                    <span>Personalized planning</span>
+                    <span>{translations.personalisedPlanning}</span>
                   </div>
                   <div className="service-feature">
                     <i className="fas fa-check"></i>
-                    <span>Activity bookings</span>
+                    <span>{translations.activityBookings}</span>
                   </div>
                   <div className="service-feature">
                     <i className="fas fa-check"></i>
-                    <span>Local guide arrangements</span>
+                    <span>{translations.localGuideArrangements}</span>
                   </div>
                 </div>
                 <Link to="/flights-hotels" className="service-view-btn">
-                  View Details <i className="fas fa-arrow-right"></i>
+                  {translations.viewDetails} <i className="fas fa-arrow-right"></i>
                 </Link>
               </div>
             </div>
           </div>
           <div className="services-cta">
             <Link to="/flights-hotels" className="btn btn-secondary">
-              View All Services <i className="fas fa-arrow-right"></i>
+              {translations.viewAllServices} <i className="fas fa-arrow-right"></i>
             </Link>
           </div>
         </div>
@@ -668,78 +692,78 @@ const Home = () => {
       <section className="destinations-preview">
         <div className="container">
           <div className="destinations-header">
-            <p className="destinations-subtitle">Explore the World</p>
-            <h2 className="section-title">Popular Destinations</h2>
+            <p className="destinations-subtitle">{translations.exploreTheWorld}</p>
+            <h2 className="section-title">{translations.popularDestinations}</h2>
             <div className="title-divider"></div>
           </div>
           <div className="destinations-rows">
             <div className="destinations-row">
               <Link to="/destinations/europe" className="destination-card destination-large">
                 <div className="destination-image">
-                  <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&q=80" alt="Europe" />
+                  <img src="/popular-destinations/europe.jpg" alt="Europe" />
                   <div className="destination-overlay"></div>
                 </div>
                 <div className="destination-content">
-                  <h3>Europe</h3>
-                  <p>Historic cities, stunning architecture, and rich culture</p>
-                  <span className="destination-link">Explore <i className="fas fa-arrow-right"></i></span>
+                  <h3>{translations.europe}</h3>
+                  <p>{translations.europeDesc}</p>
+                  <span className="destination-link">{translations.explore} <i className="fas fa-arrow-right"></i></span>
                 </div>
               </Link>
               <Link to="/destinations/asia" className="destination-card destination-medium">
                 <div className="destination-image">
-                  <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1200&q=80" alt="Asia" />
+                  <img src="/popular-destinations/asia.jpg" alt="Asia" />
                   <div className="destination-overlay"></div>
                 </div>
                 <div className="destination-content">
-                  <h3>Asia</h3>
-                  <p>Vibrant cultures and ancient traditions</p>
-                  <span className="destination-link">Explore <i className="fas fa-arrow-right"></i></span>
+                  <h3>{translations.asia}</h3>
+                  <p>{translations.asiaDesc}</p>
+                  <span className="destination-link">{translations.explore} <i className="fas fa-arrow-right"></i></span>
                 </div>
               </Link>
               <Link to="/destinations/middle-east" className="destination-card destination-medium">
                 <div className="destination-image">
-                  <img src="https://images.unsplash.com/photo-1519904981063-b0cf448d479e?w=1200&q=80" alt="Middle East" />
+                  <img src="/popular-destinations/middle-east.jpg" alt="Middle East" />
                   <div className="destination-overlay"></div>
                 </div>
                 <div className="destination-content">
-                  <h3>Middle East</h3>
-                  <p>Ancient history meets modern luxury</p>
-                  <span className="destination-link">Explore <i className="fas fa-arrow-right"></i></span>
+                  <h3>{translations.middleEast}</h3>
+                  <p>{translations.middleEastDesc}</p>
+                  <span className="destination-link">{translations.explore} <i className="fas fa-arrow-right"></i></span>
                 </div>
               </Link>
             </div>
             <div className="destinations-row">
               <Link to="/destinations/africa" className="destination-card destination-medium">
                 <div className="destination-image">
-                  <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80" alt="Africa" />
+                  <img src="/popular-destinations/africa.jpg" alt="Africa" />
                   <div className="destination-overlay"></div>
                 </div>
                 <div className="destination-content">
-                  <h3>Africa</h3>
-                  <p>Wildlife safaris and natural wonders</p>
-                  <span className="destination-link">Explore <i className="fas fa-arrow-right"></i></span>
+                  <h3>{translations.africa}</h3>
+                  <p>{translations.africaDesc}</p>
+                  <span className="destination-link">{translations.explore} <i className="fas fa-arrow-right"></i></span>
                 </div>
               </Link>
               <Link to="/destinations/usa" className="destination-card destination-medium">
                 <div className="destination-image">
-                  <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=1200&q=80" alt="USA" />
+                  <img src="/popular-destinations/usa-hero.jpg" alt="USA" />
                   <div className="destination-overlay"></div>
                 </div>
                 <div className="destination-content">
-                  <h3>USA</h3>
-                  <p>Diverse landscapes and iconic cities</p>
-                  <span className="destination-link">Explore <i className="fas fa-arrow-right"></i></span>
+                  <h3>{translations.usa}</h3>
+                  <p>{translations.usaDesc}</p>
+                  <span className="destination-link">{translations.explore} <i className="fas fa-arrow-right"></i></span>
                 </div>
               </Link>
               <Link to="/destinations/island-getaways" className="destination-card destination-large">
                 <div className="destination-image">
-                  <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80" alt="Island Getaways" />
+                  <img src="/popular-destinations/island-gateway.png" alt="Island Getaways" />
                   <div className="destination-overlay"></div>
                 </div>
                 <div className="destination-content">
-                  <h3>Island Getaways</h3>
-                  <p>Pristine beaches and tropical paradise</p>
-                  <span className="destination-link">Explore <i className="fas fa-arrow-right"></i></span>
+                  <h3>{translations.islandGetaways}</h3>
+                  <p>{translations.islandGetawaysDesc}</p>
+                  <span className="destination-link">{translations.explore} <i className="fas fa-arrow-right"></i></span>
                 </div>
               </Link>
             </div>
@@ -749,11 +773,31 @@ const Home = () => {
 
       <section className="cta-section">
         <div className="container">
-          <h2>Ready to Start Your Journey?</h2>
-          <p>Let us create the perfect travel experience for you</p>
+          <h2>{translations.readyToStart}</h2>
+          <p>{translations.readyToStartDesc}</p>
           <Link to="/get-quote" className="btn btn-primary btn-large">
-            Get Your Custom Quote
+            {translations.getYourCustomQuote}
           </Link>
+        </div>
+      </section>
+
+      {/* Mobile Trustpilot Widget */}
+      <section className="trustpilot-mobile-section">
+        <div className="container">
+          <div className="trustpilot-mobile-wrapper">
+            <h3>{translations.customerReviews}</h3>
+            <div 
+              className="trustpilot-widget trustpilot-mobile" 
+              data-locale="en-US" 
+              data-template-id="56278e9abfbbba0bdcd568bc" 
+              data-businessunit-id="674da8d34a42bb5131de47ca" 
+              data-style-height="52px" 
+              data-style-width="100%" 
+              data-token="d9db7bc9-a51b-47fc-b6d1-8f02aa592971"
+            >
+              <a href="https://www.trustpilot.com/review/ace-destinations.com" target="_blank" rel="noopener">Trustpilot</a>
+            </div>
+          </div>
         </div>
       </section>
     </div>

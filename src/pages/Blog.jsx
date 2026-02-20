@@ -1,15 +1,35 @@
 import { Link } from 'react-router-dom'
-import { blogPosts } from '../data/blogData'
+import { useLanguage } from '../context/LanguageContext'
+import { getBlogPosts } from '../data/blogData'
+import { blogTranslations } from '../translations/blog'
 import './Blog.css'
 
 const Blog = () => {
+  const { currentLanguage } = useLanguage()
+  const translations = blogTranslations[currentLanguage] || blogTranslations.en
+  
+  // Get translated blog posts
+  const translatedPosts = getBlogPosts(currentLanguage).map(post => {
+    // Get translated category (fallback)
+    const categoryKey = post.category.toLowerCase().replace(/\s+/g, '')
+    const translatedCategory = translations[categoryKey] || post.category
+    
+    // Get translated read time
+    const translatedReadTime = post.readTime.replace('min read', translations.minRead)
+    
+    return {
+      ...post,
+      category: translatedCategory,
+      readTime: translatedReadTime
+    }
+  })
 
   return (
     <div className="blog">
       <section className="blog-hero">
         <div className="hero-background">
           <img 
-            src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1600&q=80" 
+            src="/blog-page.jpg" 
             alt="Travel Blog" 
             className="hero-image"
           />
@@ -17,9 +37,9 @@ const Blog = () => {
         </div>
         <div className="container">
           <div className="hero-content">
-            <p className="hero-subtitle">Travel Insights</p>
-            <h1 className="hero-title">Travel Blog</h1>
-            <p className="hero-description">Discover travel tips, destination guides, and inspiring stories from our travel experts</p>
+            <p className="hero-subtitle">{translations.travelInsights}</p>
+            <h1 className="hero-title">{translations.travelBlog}</h1>
+            <p className="hero-description">{translations.blogDescription}</p>
           </div>
         </div>
       </section>
@@ -27,16 +47,14 @@ const Blog = () => {
       <section className="blog-content">
         <div className="container">
           <div className="blog-intro">
-            <h2>Latest Travel Insights</h2>
+            <h2>{translations.latestTravelInsights}</h2>
             <p>
-              Stay updated with the latest travel trends, destination guides, and expert tips 
-              from our travel consultants. Whether you're planning your first trip or your 
-              hundredth, our blog has something for every traveler.
+              {translations.blogIntro}
             </p>
           </div>
 
           <div className="blog-grid">
-            {blogPosts.map(post => (
+            {translatedPosts.map(post => (
               <article key={post.id} className="blog-card">
                 <div className="blog-image">
                   <img src={post.image} alt={post.title} />
@@ -50,7 +68,7 @@ const Blog = () => {
                   <h3>{post.title}</h3>
                   <p className="blog-excerpt">{post.excerpt}</p>
                   <Link to={`/blog/${post.slug}`} className="blog-link">
-                    Read More →
+                    {translations.readMore} →
                   </Link>
                 </div>
               </article>

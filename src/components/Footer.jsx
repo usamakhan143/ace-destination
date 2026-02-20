@@ -1,7 +1,13 @@
 import { Link } from 'react-router-dom'
+import { EMAIL_CONFIG } from '../config/emailConfig'
+import { useLanguage } from '../context/LanguageContext'
+import { headerFooterTranslations } from '../translations/headerFooter'
 import './Footer.css'
 
 const Footer = () => {
+  const { currentLanguage } = useLanguage()
+  const translations = headerFooterTranslations[currentLanguage] || headerFooterTranslations.en
+  
   return (
     <footer className="footer">
       <div className="footer-container">
@@ -11,12 +17,12 @@ const Footer = () => {
               <div className="footer-logo">
                 <img src="/ace-logo.png" alt="ACE Destinations" className="footer-logo-image" />
               </div>
-              <p className="footer-tagline">Your Journey, Our Expertise</p>
+              <p className="footer-tagline">{translations.yourJourneyOurExpertise}</p>
               <p className="footer-description">
-                Discover the world with ACE Destinations. We craft unforgettable travel experiences tailored to your dreams. With over a decade of expertise, we've helped thousands of travelers explore the globe.
+                {translations.footerDescription}
               </p>
               <div className="footer-social">
-                <h5>Follow Us</h5>
+                <h5>{translations.followUs}</h5>
                 <div className="social-links">
                   <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="social-link">
                     <i className="fab fa-facebook-f"></i>
@@ -24,76 +30,73 @@ const Footer = () => {
                   <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="social-link">
                     <i className="fab fa-instagram"></i>
                   </a>
-                  <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="social-link">
-                    <i className="fab fa-twitter"></i>
+                  <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" className="social-link">
+                    <i className="fab fa-tiktok"></i>
                   </a>
                   <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="social-link">
                     <i className="fab fa-linkedin-in"></i>
-                  </a>
-                  <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="social-link">
-                    <i className="fab fa-youtube"></i>
                   </a>
                 </div>
               </div>
             </div>
 
             <div className="footer-section">
-              <h4>Destinations</h4>
+              <h4>{translations.destinations}</h4>
               <ul className="footer-links">
-                <li><Link to="/destinations/europe">Europe</Link></li>
-                <li><Link to="/destinations/asia">Asia</Link></li>
-                <li><Link to="/destinations/middle-east">Middle East</Link></li>
-                <li><Link to="/destinations/africa">Africa</Link></li>
-                <li><Link to="/destinations/usa">USA & Canada</Link></li>
-                <li><Link to="/destinations/island-getaways">Island Getaways</Link></li>
-                <li><Link to="/destinations">View All Destinations</Link></li>
+                <li><Link to="/destinations/europe">{translations.europe}</Link></li>
+                <li><Link to="/destinations/asia">{translations.asia}</Link></li>
+                <li><Link to="/destinations/middle-east">{translations.middleEast}</Link></li>
+                <li><Link to="/destinations/africa">{translations.africa}</Link></li>
+                <li><Link to="/destinations/usa">{translations.usa}</Link></li>
+                <li><Link to="/destinations/island-getaways">{translations.islandGetaways}</Link></li>
+                <li><Link to="/destinations">{translations.viewAllDestinations}</Link></li>
               </ul>
             </div>
 
             <div className="footer-section">
-              <h4>Travel Packages</h4>
+              <h4>{translations.travelPackages}</h4>
               <ul className="footer-links">
-                <li><Link to="/travel-packages">All Packages</Link></li>
-                <li><Link to="/travel-packages?category=romantic">Romantic Getaways</Link></li>
-                <li><Link to="/travel-packages?category=family">Family Holidays</Link></li>
-                <li><Link to="/travel-packages?category=adventure">Adventure Tours</Link></li>
-                <li><Link to="/travel-packages?category=luxury">Luxury Escapes</Link></li>
-                <li><Link to="/travel-packages?category=beach">Beach Vacations</Link></li>
-                <li><Link to="/travel-packages?category=cruise">Cruise Packages</Link></li>
+                <li><Link to="/travel-packages">{translations.allPackages}</Link></li>
+                <li><Link to="/travel-packages?category=romantic">{translations.romanticGetaways}</Link></li>
+                <li><Link to="/travel-packages?category=family">{translations.familyHolidays}</Link></li>
+                <li><Link to="/travel-packages?category=adventure">{translations.adventureTours}</Link></li>
+                <li><Link to="/travel-packages?category=luxury">{translations.luxuryEscapes}</Link></li>
+                <li><Link to="/travel-packages?category=beach">{translations.beachVacations}</Link></li>
+                <li><Link to="/travel-packages?category=cruise">{translations.cruisePackages}</Link></li>
               </ul>
             </div>
 
             <div className="footer-section">
-              <h4>Services</h4>
+              <h4>{translations.services}</h4>
               <ul className="footer-links">
-                <li><Link to="/flights-hotels#flight-booking">Flight Booking</Link></li>
-                <li><Link to="/flights-hotels#hotel-reservations">Hotel Reservations</Link></li>
-                <li><Link to="/flights-hotels#airport-transfers">Airport Transfers</Link></li>
-                <li><Link to="/flights-hotels#custom-itinerary">Custom Itineraries</Link></li>
-                <li><Link to="/flights-hotels#travel-insurance">Travel Insurance</Link></li>
-                <li><Link to="/flights-hotels#visa-assistance">Visa Assistance</Link></li>
-                <li><Link to="/get-quote">Get a Quote</Link></li>
+                <li><Link to="/flights-hotels#flight-booking">{translations.flightBooking}</Link></li>
+                <li><Link to="/flights-hotels#hotel-reservations">{translations.hotelReservations}</Link></li>
+                <li><Link to="/flights-hotels#airport-transfers">{translations.airportTransfers}</Link></li>
+                <li><Link to="/flights-hotels#custom-itinerary">{translations.customItineraries}</Link></li>
+                <li><Link to="/flights-hotels#travel-insurance">{translations.travelInsurance}</Link></li>
+                <li><Link to="/flights-hotels#visa-assistance">{translations.visaAssistance}</Link></li>
+                <li><Link to="/get-quote">{translations.getAQuote}</Link></li>
               </ul>
             </div>
 
             <div className="footer-section footer-newsletter">
-              <h4>Newsletter</h4>
-              <p className="newsletter-description">Subscribe to receive exclusive travel deals and destination inspiration</p>
+              <h4>{translations.newsletter}</h4>
+              <p className="newsletter-description">{translations.newsletterDescription}</p>
               <form className="newsletter-form">
                 <input 
                   type="email" 
-                  placeholder="Enter your email" 
+                  placeholder={translations.enterYourEmail} 
                   className="newsletter-input"
                   required
                 />
                 <button type="submit" className="newsletter-button">
-                  Subscribe <i className="fas fa-arrow-right"></i>
+                  {translations.subscribe} <i className="fas fa-arrow-right"></i>
                 </button>
               </form>
               <div className="footer-contact">
                 <div className="contact-item">
                   <i className="fas fa-envelope"></i>
-                  <span>info@ace-destinations.com</span>
+                  <span>{EMAIL_CONFIG.DISPLAY_EMAIL}</span>
                 </div>
                 <div className="contact-item">
                   <i className="fas fa-phone"></i>
@@ -110,11 +113,11 @@ const Footer = () => {
 
         <div className="footer-bottom">
           <div className="footer-bottom-content">
-            <p>&copy; {new Date().getFullYear()} ACE Destinations. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} ACE Destinations. {translations.allRightsReserved}.</p>
             <div className="footer-legal">
-              <Link to="/privacy">Privacy Policy</Link>
-              <Link to="/terms">Terms & Conditions</Link>
-              <Link to="/cookies">Cookie Policy</Link>
+              <Link to="/privacy">{translations.privacyPolicy}</Link>
+              <Link to="/terms">{translations.termsConditions}</Link>
+              <Link to="/cookies">{translations.cookiePolicy}</Link>
             </div>
           </div>
         </div>

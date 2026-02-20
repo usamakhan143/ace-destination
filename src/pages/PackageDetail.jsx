@@ -1,9 +1,12 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { packagesData } from '../data/packagesData'
+import { getPackages } from '../data/packagesData'
+import { useLanguage } from '../context/LanguageContext'
+import { packageDetailTranslations } from '../translations/packageDetail'
 import axios from 'axios'
 import { collection, addDoc } from 'firebase/firestore'
 import { db } from '../config/firebase'
+import { EMAIL_CONFIG } from '../config/emailConfig'
 import DatePicker from 'react-datepicker'
 import 'react-datepicker/dist/react-datepicker.css'
 import PhoneInput from 'react-phone-number-input'
@@ -12,6 +15,8 @@ import './PackageDetail.css'
 
 const PackageDetail = () => {
   const { slug } = useParams()
+  const { currentLanguage } = useLanguage()
+  const t = packageDetailTranslations[currentLanguage] || packageDetailTranslations.en
   const [packageData, setPackageData] = useState(null)
   const [selectedImage, setSelectedImage] = useState(null)
   const [formData, setFormData] = useState({
@@ -27,7 +32,8 @@ const PackageDetail = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0)
-    const pkg = packagesData.find(p => p.slug === slug)
+    const packages = getPackages(currentLanguage)
+    const pkg = packages.find(p => p.slug === slug)
     
     if (pkg) {
       setPackageData(pkg)
@@ -35,7 +41,7 @@ const PackageDetail = () => {
     } else {
       setPackageData(null)
     }
-  }, [slug])
+  }, [slug, currentLanguage])
 
   const handleImageClick = (image) => {
     setSelectedImage(image)
@@ -68,22 +74,27 @@ const PackageDetail = () => {
     setSubmitStatus(null)
 
     try {
-      // Save to Firebase
-      await addDoc(collection(db, 'quotes'), {
-        ...formData,
-        travelDate: formData.travelDate ? formData.travelDate.toISOString() : null,
-        package: packageData.title,
-        destination: packageData.destination,
-        duration: packageData.duration,
-        price: packageData.price,
-        timestamp: new Date(),
-        status: 'new'
-      })
+      // Save to Firebase (optional - form will still work if this fails)
+      try {
+        await addDoc(collection(db, 'quotes'), {
+          ...formData,
+          travelDate: formData.travelDate ? formData.travelDate.toISOString() : null,
+          package: packageData.title,
+          destination: packageData.destination,
+          duration: packageData.duration,
+          price: packageData.price,
+          timestamp: new Date(),
+          status: 'new'
+        })
+      } catch (firebaseError) {
+        // Log Firebase error but continue with email sending
+        console.warn('Firebase save failed (this is optional):', firebaseError)
+      }
 
       // Send email via PHP API
       const response = await axios.post('/api/send-email.php', {
-        to: 'info@acedestinations.com',
-        subject: `Quote Request for ${packageData.title}`,
+        to: EMAIL_CONFIG.CONTACT_EMAIL,
+        subject: `${EMAIL_CONFIG.SUBJECTS.PACKAGE_QUOTE}: ${packageData.title}`,
         message: `
           Package: ${packageData.title}
           Destination: ${packageData.destination}
@@ -122,10 +133,10 @@ const PackageDetail = () => {
       <div className="package-detail">
         <div className="container">
           <div className="not-found">
-            <h2>Package Not Found</h2>
-            <p>We couldn't find a package with slug: {slug}</p>
+            <h2>{t.packageNotFound}</h2>
+            <p>{t.packageNotFoundDesc} {slug}</p>
             <Link to="/travel-packages" className="btn btn-primary">
-              View All Packages
+              {t.viewAllPackages}
             </Link>
           </div>
         </div>
@@ -177,7 +188,7 @@ const PackageDetail = () => {
 
               {/* Description Section */}
               <div className="description-section">
-                <h2 className="section-title">Package Overview</h2>
+                <h2 className="section-title">{t.packageOverview}</h2>
                 <p className="short-description">{packageData.shortDescription}</p>
                 <div className="long-description">
                   {packageData.longDescription.split('\n\n').map((paragraph, index) => (
@@ -191,16 +202,17 @@ const PackageDetail = () => {
             <div className="content-right">
               <div className="booking-card">
                 <div className="price-section">
+                  <div className="price-from">{t.from}</div>
                   <div className="price-amount">{packageData.price}</div>
                   <div className="price-type">{packageData.priceType}</div>
                 </div>
 
                 <div className="contact-form-section">
-                  <h3>Contact Us</h3>
+                  <h3>{t.contactUs}</h3>
                   
                   <form className="package-contact-form" onSubmit={handleSubmit}>
                     <div className="form-group">
-                      <label htmlFor="name">Full Name *</label>
+                      <label htmlFor="name">{t.fullName}</label>
                       <input
                         type="text"
                         id="name"
@@ -212,7 +224,7 @@ const PackageDetail = () => {
                     </div>
 
                     <div className="form-group">
-                      <label htmlFor="email">Email Address *</label>
+                      <label htmlFor="email">{t.emailAddress}</label>
                       <input
                         type="email"
                         id="email"
@@ -224,7 +236,7 @@ const PackageDetail = () => {
                     </div>
 
                     <div className="form-group">
-                      <label htmlFor="phone">Phone Number *</label>
+                      <label htmlFor="phone">{t.phoneNumber}</label>
                       <PhoneInput
                         international
                         defaultCountry="GB"
@@ -237,13 +249,13 @@ const PackageDetail = () => {
                     </div>
 
                     <div className="form-group">
-                      <label htmlFor="travelDate">Preferred Travel Date</label>
+                      <label htmlFor="travelDate">{t.preferredTravelDate}</label>
                       <DatePicker
                         selected={formData.travelDate}
                         onChange={handleDateChange}
                         minDate={new Date()}
                         dateFormat="dd/MM/yyyy"
-                        placeholderText="Select a date"
+                        placeholderText={t.selectDate}
                         className="date-picker-input"
                         id="travelDate"
                         showPopperArrow={false}
@@ -252,7 +264,7 @@ const PackageDetail = () => {
                     </div>
 
                     <div className="form-group">
-                      <label htmlFor="travelers">Number of Travelers</label>
+                      <label htmlFor="travelers">{t.numberOfTravelers}</label>
                       <input
                         type="number"
                         id="travelers"
@@ -264,28 +276,28 @@ const PackageDetail = () => {
                     </div>
 
                     <div className="form-group">
-                      <label htmlFor="message">Additional Details</label>
+                      <label htmlFor="message">{t.additionalDetails}</label>
                       <textarea
                         id="message"
                         name="message"
                         value={formData.message}
                         onChange={handleChange}
                         rows="4"
-                        placeholder="Tell us about your preferences or special requirements..."
+                        placeholder={t.messagePlaceholder}
                       ></textarea>
                     </div>
 
                     {submitStatus === 'success' && (
                       <div className="form-message success">
                         <i className="fas fa-check-circle"></i>
-                        Thank you! We've received your request and will contact you within 24 hours.
+                        {t.successMessage}
                       </div>
                     )}
 
                     {submitStatus === 'error' && (
                       <div className="form-message error">
                         <i className="fas fa-exclamation-circle"></i>
-                        There was an error submitting your request. Please try again.
+                        {t.errorMessage}
                       </div>
                     )}
 
@@ -293,11 +305,11 @@ const PackageDetail = () => {
                       {isSubmitting ? (
                         <>
                           <i className="fas fa-spinner fa-spin"></i>
-                          Submitting...
+                          {t.submitting}
                         </>
                       ) : (
                         <>
-                          <span>Submit Now</span>
+                          <span>{t.submitNow}</span>
                           <i className="fas fa-arrow-right"></i>
                         </>
                       )}

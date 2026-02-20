@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { LanguageProvider } from './context/LanguageContext'
 import Layout from './components/Layout'
 import ScrollToTop from './components/ScrollToTop'
 import Home from './pages/Home'
@@ -15,9 +16,10 @@ import Contact from './pages/Contact'
 
 function App() {
   return (
-    <Router>
-      <ScrollToTop />
-      <Layout>
+    <LanguageProvider>
+      <Router>
+        <ScrollToTop />
+        <Layout>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
@@ -32,8 +34,9 @@ function App() {
           <Route path="/get-quote" element={<GetQuote />} />
           <Route path="/contact" element={<Contact />} />
         </Routes>
-      </Layout>
-    </Router>
+        </Layout>
+      </Router>
+    </LanguageProvider>
   )
 }
 
